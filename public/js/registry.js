@@ -199,6 +199,9 @@ export const TOOLS = [
   { id: 'photo-collage', category: 'media', icon: 'image' },
   { id: 'media-join', category: 'media', icon: 'forward' },
   { id: 'sign-pdf', category: 'media', icon: 'pen' },
+  { id: 'pdf-split', category: 'media', icon: 'scissors' },
+  { id: 'pdf-merge', category: 'media', icon: 'forward' },
+  { id: 'pdf-organize', category: 'media', icon: 'file' },
 
   { id: 'projection', category: 'av', icon: 'monitor' },
   { id: 'aspect-ratio', category: 'av', icon: 'ruler' },

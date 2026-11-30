@@ -44,8 +44,9 @@ COPY --from=vendor /build/node_modules/@ffmpeg/util/dist/esm    /usr/share/nginx
 COPY --from=vendor /build/node_modules/@ffmpeg/core/dist/esm    /usr/share/nginx/html/vendor/core
 COPY --from=vendor /build/node_modules/@ffmpeg/core-mt/dist/esm /usr/share/nginx/html/vendor/core-mt
 
-# pdf.js (rendu des pages) et pdf-lib (réécriture du document) pour l'outil
-# « Signer un PDF ». Les modules sont déposés sous `.js` et non `.mjs` : nginx
+# pdf.js (rendu des pages) et pdf-lib (réécriture du document) pour les outils
+# « Signer un PDF », « Découper un PDF », « Fusionner des PDF » et
+# « Réorganiser un PDF ». Les modules sont déposés sous `.js` et non `.mjs` : nginx
 # ne connaît pas cette extension, les servirait en `text/plain`, et `nosniff`
 # ferait refuser le module par le navigateur. Le contenu, lui, est inchangé.
 COPY --from=vendor /build/node_modules/pdfjs-dist/build/pdf.min.mjs        /usr/share/nginx/html/vendor/pdfjs/pdf.js

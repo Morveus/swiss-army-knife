@@ -174,6 +174,9 @@ window.SAK_TOOLS = [
   { id: "photo-collage", name: "Collage photo", category: "Média", icon: "image", desc: "Assembler plusieurs photos en une image, sur une grille sur mesure, avec bordures, recadrage et export pleine résolution." },
   { id: "media-join", name: "Collage audio et vidéo", category: "Média", icon: "forward", desc: "Coller plusieurs fichiers son, ou plusieurs vidéos, bout à bout dans une timeline, avec transitions en fondu." },
   { id: "sign-pdf", name: "Signer un PDF", category: "Média", icon: "pen", desc: "Apposer des signatures manuscrites sur un PDF, au doigt, au stylet ou à la souris, et récupérer un fichier dont les tracés restent vectoriels." },
+  { id: "pdf-split", name: "Découper un PDF", category: "Média", icon: "scissors", desc: "Couper un PDF en plusieurs fichiers : une page par fichier, des paquets de N pages, des plages choisies, ou extraire quelques pages." },
+  { id: "pdf-merge", name: "Fusionner des PDF", category: "Média", icon: "forward", desc: "Mettre plusieurs PDF bout à bout dans l’ordre voulu, en entier ou seulement certaines de leurs pages." },
+  { id: "pdf-organize", name: "Réorganiser un PDF", category: "Média", icon: "file", desc: "Voir les pages d’un PDF en vignettes, les déplacer, les faire pivoter, les dupliquer ou les supprimer." },
   { id: "projection", name: "Vidéoprojection", category: "Multimédia et hi-fi", icon: "monitor", desc: "Recul, taille d’image, rapport de projection, décalage et luminance." },
   { id: "aspect-ratio", name: "Ratio et dimensions", category: "Multimédia et hi-fi", icon: "ruler", desc: "Rapport d’aspect, quatrième valeur manquante, recadrage et remplissage." },
 ];
