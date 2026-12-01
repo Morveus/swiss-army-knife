@@ -2090,3 +2090,44 @@ pointeur : on dessine sans faire défiler la page. Sous 900 pixels, le set passe
 en tiroir bas, appelé par un bouton flottant. Les positions groupées par le
 navigateur (`getCoalescedEvents`) sont relues, sans quoi le détail du geste est
 perdu sur un écran à haute fréquence.
+
+## Découper, fusionner, réorganiser un PDF
+
+Trois outils, une seule idée : **un document produit est une liste de
+références de pages** (tel fichier, telle page, telle rotation ajoutée), et
+pdf-lib recopie ces pages telles quelles (`copyPages`). Rien n'est redessiné
+ni rasterisé : le texte reste du texte, sélectionnable et cherchable, et une
+page sortie porte le flux de contenu de la page entrée. Le plan (quelles pages
+vont où) est calculé hors du DOM par `public/js/lib/pdf-pages.js`, testé sous
+Node ; les outils n'ont que l'affichage et l'écriture.
+
+- **Découper** : une page par fichier, des paquets de N pages, un fichier par
+  plage saisie, ou une extraction (les pages saisies, dans l'ordre saisi, en
+  un seul fichier). Plusieurs fichiers partent dans une seule archive ZIP,
+  parce qu'un navigateur bloque une rafale de téléchargements. L'archive est
+  écrite ici (`public/js/lib/zip.js`), en méthode 0 (« stored ») : un PDF est
+  déjà comprimé, DEFLATE n'y gagnerait presque rien, et une archive stockée se
+  lit partout sans dépendance. Pas de ZIP64 : les bornes sont vérifiées et
+  refusées plutôt que d'écrire une archive fausse.
+- **Fusionner** : des fichiers mis bout à bout, chacun en entier ou en partie
+  (« 1-3, 5 »). Les pages d'un même fichier sont copiées d'un seul appel, ce
+  qui laisse pdf-lib partager les polices et images communes au lieu de les
+  dupliquer.
+- **Réorganiser** : vignettes rendues par pdf.js à l'approche de l'écran,
+  glisser-déposer (d'une ou de plusieurs pages), rotation, duplication,
+  suppression, et tout cela au clavier. La rotation demandée **s'ajoute** à
+  celle que la page déclare (`/Rotate`), elle ne la remplace pas.
+
+### La saisie des pages est la seule entrée libre
+
+Elle est lue par une grammaire close : numéros, plages `a-b` (à rebours si
+`a > b`), bornes ouvertes `-b` et `a-`, séparées par virgule, point-virgule ou
+espace. Chaque refus porte un code que l'interface traduit et cite le morceau
+fautif. Un numéro de plus de sept chiffres est refusé à la lecture, la saisie
+est bornée en longueur, et chaque plan l'est en pages et en fichiers : un
+« 1-999999999 » ne doit pas engendrer un milliard de références.
+
+Les fichiers ne quittent pas l'onglet et ne sont conservés nulle part ; un PDF
+protégé par mot de passe est annoncé comme tel. Les moteurs, le point d'entrée
+du worker de pdf.js et les bornes de taille sont ceux de « Signer un PDF »
+(`public/js/pdf-kit.js` rassemble ce que les trois outils partagent).

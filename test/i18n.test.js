@@ -41,7 +41,7 @@ test('catalogues — every tool and every category is translated', () => {
     }
   }
   for (const cat of CATEGORIES) assert.ok(EN[`cat.${cat}`] && FR[`cat.${cat}`], `category ${cat}`);
-  assert.equal(TOOLS.length, 170);
+  assert.equal(TOOLS.length, 173);
   assert.equal(new Set(TOOLS.map((x) => x.id)).size, TOOLS.length);
 });
 
