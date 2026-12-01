@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette 5 — Tableau de bord</title>
+<meta name="description" content="Proposition d'accueil pour Swiss Army Knife : un tableau de bord calme, reprise du travail en cours et état local en évidence.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%23e63329%22%2F%3E%3Cpath%20d%3D%22M10%203h4v7h7v4h-7v7h-4v-7H3v-4h7z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<meta name="color-scheme" content="light dark">
+<style>
+:root {
+  --bg: #f4f6f6;
+  --surface: #ffffff;
+  --surface-2: #eaeeee;
+  --line: #dbe1e1;
+  --line-soft: #e8eded;
+  --fg: #111a1c;
+  --fg-2: #4a5658;
+  --fg-3: #78868a;
+  --accent: #0d5f6d;
+  --accent-2: #0a4b56;
+  --accent-soft: #e2f0f2;
+  --accent-line: #b6d8dd;
+  --ok: #2c7a52;
+  --ok-soft: #e4f2ea;
+  --warn: #8a5b12;
+  --warn-soft: #fbf0dc;
+  --logo-red: #e63329;
+  --shadow: 0 1px 2px rgba(17, 26, 28, .05), 0 10px 28px -22px rgba(17, 26, 28, .55);
+  --ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1113;
+    --surface: #121a1d;
+    --surface-2: #1a2427;
+    --line: #263336;
+    --line-soft: #1f2b2e;
+    --fg: #e6eded;
+    --fg-2: #a3b1b3;
+    --fg-3: #74858a;
+    --accent: #59c2d1;
+    --accent-2: #7ed3df;
+    --accent-soft: #122c31;
+    --accent-line: #235058;
+    --ok: #59bd8b;
+    --ok-soft: #12291f;
+    --warn: #d6a44e;
+    --warn-soft: #2a2113;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 14px 34px -24px #000;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1113;
+  --surface: #121a1d;
+  --surface-2: #1a2427;
+  --line: #263336;
+  --line-soft: #1f2b2e;
+  --fg: #e6eded;
+  --fg-2: #a3b1b3;
+  --fg-3: #74858a;
+  --accent: #59c2d1;
+  --accent-2: #7ed3df;
+  --accent-soft: #122c31;
+  --accent-line: #235058;
+  --ok: #59bd8b;
+  --ok-soft: #12291f;
+  --warn: #d6a44e;
+  --warn-soft: #2a2113;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 14px 34px -24px #000;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--ui); font-size: 14.5px; line-height: 1.55;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h2, h3 { letter-spacing: -.02em; }
+
+.page { max-width: 1220px; margin: 0 auto; padding: 0 22px 76px; }
+
+/* ---------------------------------- Head ---------------------------------- */
+.head {
+  display: flex; align-items: center; gap: 14px; padding: 18px 0;
+  border-bottom: 1px solid var(--line-soft); margin-bottom: 30px;
+}
+.logo {
+  width: 30px; height: 30px; flex: none; border-radius: 8px;
+  background: var(--logo-red); color: #fff; display: grid; place-items: center;
+}
+.logo svg { width: 17px; height: 17px; }
+.head .name { font-weight: 660; font-size: 15.5px; letter-spacing: -.015em; }
+.head .grow { flex: 1; }
+.searchbtn {
+  font: inherit; font-size: 13.5px; cursor: pointer; color: var(--fg-3);
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 9px;
+  padding: 8px 12px; min-width: 260px; text-align: left;
+}
+.searchbtn:hover { border-color: var(--accent-line); color: var(--fg-2); }
+.searchbtn svg { width: 15px; height: 15px; }
+.searchbtn .grow { flex: 1; }
+kbd {
+  font-family: var(--mono); font-size: 11px; color: var(--fg-3);
+  border: 1px solid var(--line); border-radius: 5px; padding: 2px 5px; background: var(--surface-2);
+}
+.iconbtn {
+  font: inherit; cursor: pointer; width: 34px; height: 34px; flex: none;
+  display: grid; place-items: center; color: var(--fg-2);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 9px;
+}
+.iconbtn:hover { color: var(--fg); border-color: var(--accent-line); }
+.iconbtn svg { width: 16px; height: 16px; }
+
+/* --------------------------------- Columns -------------------------------- */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 316px; gap: 26px; align-items: start; }
+.side { position: sticky; top: 20px; display: flex; flex-direction: column; gap: 16px; }
+
+/* --------------------------------- Resume --------------------------------- */
+.section-title {
+  display: flex; align-items: baseline; gap: 10px; margin: 0 0 12px;
+  font-size: 12px; text-transform: uppercase; letter-spacing: .1em;
+  color: var(--fg-3); font-weight: 650;
+}
+.section-title .n { font-family: var(--mono); font-size: 11px; opacity: .8; }
+.section-title a { margin-left: auto; text-transform: none; letter-spacing: 0; font-size: 12.5px; color: var(--accent); font-weight: 500; }
+
+.resume { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 34px; }
+.resume-card {
+  display: block; text-decoration: none; padding: 14px 15px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: var(--shadow); transition: border-color 140ms ease, transform 140ms ease;
+}
+.resume-card:hover { border-color: var(--accent-line); transform: translateY(-2px); }
+.resume-card .top { display: flex; align-items: center; gap: 9px; }
+.resume-card .ic {
+  width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; flex: none;
+  background: var(--accent-soft); color: var(--accent);
+}
+.resume-card .ic svg { width: 15px; height: 15px; }
+.resume-card .nm { font-weight: 620; font-size: 14px; }
+.resume-card .meta { margin-top: 9px; font-size: 12.5px; color: var(--fg-3); }
+.resume-card .meta b { color: var(--fg-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* -------------------------------- Families -------------------------------- */
+.families {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px; align-items: start;              /* each card stops at its content */
+}
+.fam {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  overflow: hidden; box-shadow: var(--shadow);
+}
+.fam header {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 15px; border-bottom: 1px solid var(--line-soft); background: var(--surface-2);
+}
+.fam header h3 { margin: 0; font-size: 14px; font-weight: 650; }
+.fam header .n {
+  margin-left: auto; font-family: var(--mono); font-size: 11.5px; color: var(--fg-3);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px;
+}
+.fam ul { list-style: none; margin: 0; padding: 6px; }
+.fam li + li { border-top: 1px solid var(--line-soft); }
+.fam a {
+  display: flex; align-items: center; gap: 10px; text-decoration: none;
+  padding: 8px 9px; border-radius: 8px;
+}
+.fam a:hover { background: var(--accent-soft); }
+.fam a .ic { width: 18px; height: 18px; color: var(--fg-3); flex: none; display: grid; place-items: center; }
+.fam a:hover .ic { color: var(--accent); }
+.fam a .ic svg { width: 16px; height: 16px; }
+.fam a .nm { font-weight: 550; font-size: 13.5px; }
+.fam a .ds { color: var(--fg-3); font-size: 12.5px; margin-left: auto; text-align: right; max-width: 55%; line-height: 1.35; }
+
+/* --------------------------------- Panels --------------------------------- */
+.panel {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: var(--shadow); overflow: hidden;
+}
+.panel > header {
+  display: flex; align-items: center; gap: 9px; padding: 12px 15px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.panel > header h3 { margin: 0; font-size: 13.5px; font-weight: 650; }
+.panel .body { padding: 13px 15px 15px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px; margin-left: auto;
+  font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 2px 9px;
+}
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+
+.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.checks li { display: grid; grid-template-columns: 17px 1fr; gap: 10px; align-items: start; font-size: 13px; }
+.checks .mk { color: var(--ok); margin-top: 2px; }
+.checks .mk svg { width: 15px; height: 15px; }
+.checks b { display: block; font-weight: 620; font-size: 13px; }
+.checks span { color: var(--fg-3); font-size: 12.5px; line-height: 1.45; }
+
+.meter { margin-top: 14px; }
+.meter .lab { display: flex; font-size: 12.5px; color: var(--fg-3); margin-bottom: 6px; }
+.meter .lab b { margin-left: auto; color: var(--fg-2); font-family: var(--mono); font-size: 12px; }
+.bar { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.panel .act {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--line-soft);
+}
+.btn {
+  font: inherit; font-size: 12.5px; font-weight: 550; cursor: pointer; text-decoration: none;
+  padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--fg-2); white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent-line); color: var(--fg); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.btn.primary:hover { background: var(--accent-2); border-color: var(--accent-2); color: var(--bg); }
+
+@media (max-width: 1000px) {
+  .cols { grid-template-columns: 1fr; }
+  .side { position: static; }
+}
+@media (max-width: 640px) {
+  .head .searchbtn { min-width: 0; flex: 1; }
+  .head .name { display: none; }
+  .fam a .ds { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="head">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="currentColor"/></svg></span>
+    <span class="name">Swiss Army Knife</span>
+    <span class="grow"></span>
+    <button class="searchbtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="grow">Rechercher un outil</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <button class="iconbtn" type="button" aria-label="Basculer clair / sombre">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></svg>
+    </button>
+    <button class="iconbtn" type="button" aria-label="Réglages">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg>
+    </button>
+  </header>
+
+  <div class="cols">
+    <main>
+      <h2 class="section-title">Reprendre <span class="n">3</span><a href="#">Tout effacer</a></h2>
+      <div class="resume" id="resume"></div>
+
+      <h2 class="section-title">Tous les outils <span class="n" id="total"></span><a href="#">Trier par usage</a></h2>
+      <div class="families" id="families"></div>
+    </main>
+
+    <aside class="side">
+      <section class="panel">
+        <header>
+          <h3>État de la page</h3>
+          <span class="pill ok"><span class="dot"></span>Sain</span>
+        </header>
+        <div class="body">
+          <ul class="checks">
+            <li>
+              <span class="mk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <span><b>0 requête vers un tiers</b><span>Compté en direct depuis l'ouverture de l'onglet.</span></span>
+            </li>
+            <li>
+              <span class="mk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <span><b>Prêt hors ligne</b><span>Coupe le réseau : les 27 outils répondent toujours.</span></span>
+            </li>
+            <li>
+              <span class="mk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <span><b>Ni compte, ni mouchard</b><span>Aucun cookie, aucune télémétrie, aucun service tiers.</span></span>
+            </li>
+          </ul>
+          <div class="act">
+            <a class="btn primary" href="#">Ouvrir le moniteur</a>
+            <a class="btn" href="#">En savoir plus</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <header><h3>Tes données, sur cet appareil</h3></header>
+        <div class="body">
+          <div class="meter">
+            <div class="lab"><span>Stockage local utilisé</span><b>48 ko</b></div>
+            <div class="bar"><i style="width: 12%"></i></div>
+          </div>
+          <div class="meter">
+            <div class="lab"><span>Outils avec du contenu gardé</span><b>6 / 27</b></div>
+            <div class="bar"><i style="width: 22%"></i></div>
+          </div>
+          <div class="act">
+            <a class="btn" href="#">Exporter</a>
+            <a class="btn" href="#">Importer</a>
+            <a class="btn" href="#">Tout effacer</a>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<script src="tools.js"></script>
+<script src="icons.js"></script>
+<script>
+(function () {
+  'use strict';
+  var TOOLS = window.SAK_TOOLS, CATS = window.SAK_CATEGORIES, icon = window.SAK_ICON;
+  var byId = function (id) { return TOOLS.filter(function (t) { return t.id === id; })[0]; };
+
+  document.getElementById('total').textContent = TOOLS.length;
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  /* Resume: what the app already knows, since it keeps everything locally. */
+  var RESUME = [
+    { id: 'jwt', meta: 'Jeton décodé il y a 4 minutes' },
+    { id: 'tally', meta: 'Compteur « colis » à 37' },
+    { id: 'timer', meta: 'Séquence « HIIT » de 6 étapes prête' },
+  ];
+  var resume = document.getElementById('resume');
+  RESUME.forEach(function (r) {
+    var t = byId(r.id);
+    if (!t) return;
+    var a = el('a', 'resume-card'); a.href = '#/' + t.id;
+    var top = el('div', 'top');
+    var ic = el('span', 'ic'); ic.appendChild(icon(t.icon));
+    top.appendChild(ic);
+    top.appendChild(el('span', 'nm', t.name));
+    a.appendChild(top);
+    a.appendChild(el('div', 'meta', r.meta));
+    resume.appendChild(a);
+  });
+
+  var families = document.getElementById('families');
+  CATS.forEach(function (c) {
+    var list = TOOLS.filter(function (t) { return t.category === c; });
+    if (!list.length) return;
+    var sec = el('section', 'fam');
+    var hd = document.createElement('header');
+    hd.appendChild(el('h3', null, c));
+    hd.appendChild(el('span', 'n', String(list.length)));
+    sec.appendChild(hd);
+    var ul = document.createElement('ul');
+    list.forEach(function (t) {
+      var li = document.createElement('li');
+      var a = document.createElement('a'); a.href = '#/' + t.id;
+      var ic = el('span', 'ic'); ic.appendChild(icon(t.icon));
+      a.appendChild(ic);
+      a.appendChild(el('span', 'nm', t.name));
+      a.appendChild(el('span', 'ds', t.desc));
+      li.appendChild(a); ul.appendChild(li);
+    });
+    sec.appendChild(ul);
+    families.appendChild(sec);
+  });
+})();
+</script>
+</body>
+</html>

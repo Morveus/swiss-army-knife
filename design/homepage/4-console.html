@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette 4 — Console</title>
+<meta name="description" content="Proposition d'accueil pour Swiss Army Knife : une console qui rend son verdict réseau et complète les noms d'outils.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%23e63329%22%2F%3E%3Cpath%20d%3D%22M10%203h4v7h7v4h-7v7h-4v-7H3v-4h7z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<meta name="color-scheme" content="dark">
+<style>
+/* A direction committed to a single world: a terminal stays a terminal, light
+   or dark. Every colour is set explicitly, so the page holds up on any host
+   background. */
+:root {
+  --ground: #0a0f14;
+  --ground-2: #0f151c;
+  --pane: #121a22;
+  --line: #1e2a35;
+  --line-hi: #2c3d4c;
+  --phosphor: #ffb454;
+  --phosphor-dim: #a8763a;
+  --fg: #d6e0e8;
+  --fg-2: #8b9aa8;
+  --fg-3: #5d6b78;
+  --ok: #5ec27a;
+  --red: #ff5b4d;
+  --cyan: #6fc3d6;
+  --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--ground); color: var(--fg);
+  font-family: var(--mono); font-size: 14px; line-height: 1.6;
+  background-image:
+    radial-gradient(1000px 460px at 20% -12%, rgba(255, 180, 84, .07), transparent 62%),
+    linear-gradient(rgba(255, 255, 255, .014) 1px, transparent 1px);
+  background-size: auto, 100% 3px;
+}
+a { color: var(--cyan); }
+:focus-visible { outline: 2px solid var(--phosphor); outline-offset: 2px; }
+
+.term { max-width: 1080px; margin: 0 auto; padding: 0 20px 80px; }
+
+/* -------------------------------- Window ---------------------------------- */
+.chrome {
+  margin-top: 28px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--ground-2); overflow: hidden;
+  box-shadow: 0 30px 80px -50px #000;
+}
+.chrome-bar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 14px; border-bottom: 1px solid var(--line); background: var(--pane);
+}
+.lamp { width: 10px; height: 10px; border-radius: 50%; background: var(--line-hi); flex: none; }
+.lamp.r { background: #d9534a; } .lamp.y { background: #d8a24a; } .lamp.g { background: #4f9d63; }
+.chrome-bar .path { margin-left: 8px; color: var(--fg-3); font-size: 12.5px; }
+.chrome-bar .grow { flex: 1; }
+.chrome-bar .badge {
+  font-size: 11.5px; color: var(--ok); border: 1px solid #24422f;
+  background: #10281a; border-radius: 4px; padding: 2px 8px;
+}
+.screen { padding: 20px 18px 22px; }
+
+/* --------------------------------- Banner --------------------------------- */
+.banner { color: var(--phosphor); margin: 0 0 4px; }
+.banner pre {
+  margin: 0; font-size: clamp(9px, 1.85vw, 15px); line-height: 1.12;
+  white-space: pre; overflow-x: auto; letter-spacing: 0;
+}
+.tagline { color: var(--fg-2); margin: 14px 0 24px; font-size: 13.5px; }
+.tagline b { color: var(--fg); font-weight: 600; }
+
+/* ---------------------------------- Log ----------------------------------- */
+.log { margin: 0 0 22px; padding: 0; list-style: none; }
+.log li { display: grid; grid-template-columns: 74px 24px 1fr; gap: 10px; align-items: baseline; }
+.log .t { color: var(--fg-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+.log .s { color: var(--ok); }
+.log .s.warn { color: var(--phosphor); }
+.log .m { color: var(--fg-2); }
+.log .m b { color: var(--fg); font-weight: 600; }
+.log .m .num { color: var(--phosphor); font-variant-numeric: tabular-nums; }
+
+.verdict {
+  border: 1px solid #24422f; background: #0d1f15; border-radius: 8px;
+  padding: 13px 15px; margin: 0 0 26px; color: var(--fg-2); font-size: 13.5px;
+}
+.verdict b { color: var(--ok); }
+
+/* -------------------------------- Prompt ---------------------------------- */
+.prompt-row {
+  display: flex; align-items: center; gap: 10px;
+  border: 1px solid var(--line-hi); border-radius: 8px; background: var(--pane);
+  padding: 0 14px; margin-bottom: 6px;
+}
+.prompt-row:focus-within { border-color: var(--phosphor-dim); }
+.ps1 { color: var(--phosphor); flex: none; }
+.ps1 .dir { color: var(--cyan); }
+#q {
+  flex: 1; min-width: 0; border: 0; background: none; color: var(--fg);
+  font-family: inherit; font-size: 15px; padding: 13px 0; caret-color: var(--phosphor);
+}
+#q:focus { outline: none; }
+#q::placeholder { color: var(--fg-3); }
+.keys { display: flex; gap: 6px; flex: none; }
+kbd {
+  font-family: inherit; font-size: 11px; color: var(--fg-3);
+  border: 1px solid var(--line-hi); border-radius: 4px; padding: 2px 6px;
+}
+.help { color: var(--fg-3); font-size: 12.5px; margin: 0 0 20px; padding-left: 2px; }
+
+/* ------------------------------ Completions ------------------------------- */
+.out-head {
+  color: var(--fg-3); font-size: 12.5px; padding: 4px 2px 10px;
+  border-bottom: 1px dashed var(--line); margin-bottom: 8px;
+}
+.out-head b { color: var(--fg-2); font-weight: 600; }
+.rows { display: flex; flex-direction: column; }
+.row {
+  display: grid; grid-template-columns: 20px 172px 1fr auto; gap: 12px;
+  align-items: baseline; padding: 6px 8px; border-radius: 6px;
+  text-decoration: none; color: inherit;
+}
+.row:hover, .row:focus-visible { background: #16212b; }
+.row .caret { color: transparent; }
+.row:hover .caret { color: var(--phosphor); }
+.row .id { color: var(--phosphor); }
+.row .id mark { background: #3a2a10; color: #ffd39b; border-radius: 2px; }
+.row .ds { color: var(--fg-2); font-size: 13px; }
+.row .cat { color: var(--fg-3); font-size: 12px; }
+.none { color: var(--fg-3); padding: 14px 8px; }
+
+.grp {
+  color: var(--fg-3); font-size: 12px; text-transform: uppercase; letter-spacing: .1em;
+  padding: 14px 8px 4px;
+}
+
+/* --------------------------------- Footer --------------------------------- */
+.foot {
+  margin-top: 26px; color: var(--fg-3); font-size: 12.5px;
+  display: flex; flex-wrap: wrap; gap: 6px 22px;
+}
+@media (max-width: 620px) {
+  .row { grid-template-columns: 16px 1fr; }
+  .row .ds, .row .cat { display: none; }
+  .log li { grid-template-columns: 20px 1fr; }
+  .log .t { display: none; }
+  .keys { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cursor { animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+}
+</style>
+</head>
+<body>
+<div class="term">
+  <div class="chrome">
+    <div class="chrome-bar">
+      <span class="lamp r"></span><span class="lamp y"></span><span class="lamp g"></span>
+      <span class="path">~/swissarmy.morve.us</span>
+      <span class="grow"></span>
+      <span class="badge">offline-ready</span>
+    </div>
+
+    <div class="screen">
+      <div class="banner">
+        <pre aria-label="Swiss Army Knife">  _____      _____ ___ ___     _   ___ __  ____   __
+ / __\ \    / /_ _/ __/ __|   /_\ | _ \  \/  \ \ / /
+ \__ \\ \/\/ / | |\__ \__ \  / _ \|   / |\/| |\ V / 
+ |___/ \_/\_/ |___|___/___/ /_/ \_\_|_\_|  |_| |_|  
+                                                    
+      k n i f e   ·   2 7   o u t i l s   ·   0   r e q u ê t e</pre>
+      </div>
+
+      <p class="tagline">
+        Boîte à outils <b>locale</b>. Chaque calcul se fait dans cet onglet ;
+        aucune saisie ne quitte la machine. Tape le nom d'un outil pour l'ouvrir.
+      </p>
+
+      <ul class="log">
+        <li><span class="t">[0.000s]</span><span class="s">✓</span><span class="m">noyau chargé — <b>modules ES</b>, aucun bundler</span></li>
+        <li><span class="t">[0.014s]</span><span class="s">✓</span><span class="m">catalogue monté — <span class="num">27</span> outils, <span class="num">9</span> familles</span></li>
+        <li><span class="t">[0.061s]</span><span class="s">✓</span><span class="m">service worker actif — application disponible <b>hors ligne</b></span></li>
+        <li><span class="t">[0.062s]</span><span class="s">✓</span><span class="m">état restauré depuis <b>localStorage</b> — aucun bouton « enregistrer »</span></li>
+        <li><span class="t">[0.063s]</span><span class="s">✓</span><span class="m">audit réseau — <span class="num">0</span> requête vers un tiers, <span class="num">0</span> cookie, <span class="num">0</span> traceur</span></li>
+      </ul>
+
+      <p class="verdict">
+        <b>verdict :</b> tout ce qui a été chargé vient de cette origine.
+        Coupe le réseau maintenant : les 27 outils répondent quand même.
+        <a href="#">→ ouvrir le moniteur</a>
+      </p>
+
+      <label class="prompt-row" for="q">
+        <span class="ps1">sak <span class="dir">~</span> $</span>
+        <input id="q" type="search" placeholder="base64 · jwt · cron · uuid · diff · qrcode…" autocomplete="off" spellcheck="false" autofocus>
+        <span class="keys"><kbd>Tab</kbd><kbd>↵</kbd></span>
+      </label>
+      <p class="help">Filtre sur le nom, l'identifiant, la famille et la description. <kbd>Ctrl K</kbd> depuis n'importe quel outil.</p>
+
+      <p class="out-head" id="outhead"></p>
+      <div class="rows" id="rows"></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>swissarmy.morve.us</span>
+    <span>MIT</span>
+    <span>aucun compte · aucun cookie · aucune télémétrie</span>
+  </footer>
+</div>
+
+<script src="tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  var TOOLS = window.SAK_TOOLS, CATS = window.SAK_CATEGORIES;
+  var rows = document.getElementById('rows');
+  var head = document.getElementById('outhead');
+  var q = document.getElementById('q');
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function highlight(text, needle) {
+    var frag = document.createDocumentFragment();
+    var i = needle ? text.toLowerCase().indexOf(needle) : -1;
+    if (i === -1) { frag.appendChild(document.createTextNode(text)); return frag; }
+    frag.appendChild(document.createTextNode(text.slice(0, i)));
+    frag.appendChild(el('mark', null, text.slice(i, i + needle.length)));
+    frag.appendChild(document.createTextNode(text.slice(i + needle.length)));
+    return frag;
+  }
+
+  function paint() {
+    var needle = q.value.trim().toLowerCase();
+    var list = TOOLS.filter(function (t) {
+      if (!needle) return true;
+      return (t.id + ' ' + t.name + ' ' + t.category + ' ' + t.desc).toLowerCase().indexOf(needle) !== -1;
+    });
+
+    head.textContent = '';
+    head.appendChild(document.createTextNode('sak --list' + (needle ? ' --grep ' + q.value.trim() : '') + '  →  '));
+    head.appendChild(el('b', null, list.length + (list.length > 1 ? ' correspondances' : ' correspondance')));
+
+    rows.textContent = '';
+    if (!list.length) {
+      rows.appendChild(el('p', 'none', 'sak: aucun outil ne correspond à « ' + q.value.trim() +' »'));
+      return;
+    }
+    CATS.forEach(function (c) {
+      var sub = list.filter(function (t) { return t.category === c; });
+      if (!sub.length) return;
+      rows.appendChild(el('div', 'grp', c));
+      sub.forEach(function (t) {
+        var a = el('a', 'row'); a.href = '#/' + t.id;
+        a.appendChild(el('span', 'caret', '›'));
+        var id = el('span', 'id'); id.appendChild(highlight(t.id, needle));
+        a.appendChild(id);
+        a.appendChild(el('span', 'ds', t.desc));
+        a.appendChild(el('span', 'cat', t.name));
+        rows.appendChild(a);
+      });
+    });
+  }
+
+  paint();
+  q.addEventListener('input', paint);
+  q.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab' || e.shiftKey) return;
+    var needle = q.value.trim().toLowerCase();
+    if (!needle) return;
+    var hit = TOOLS.filter(function (t) { return t.id.indexOf(needle) === 0; });
+    if (hit.length) { e.preventDefault(); q.value = hit[0].id; paint(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); q.focus(); q.select(); }
+  });
+})();
+</script>
+</body>
+</html>

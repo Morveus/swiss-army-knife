@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette 6 — L'Établi console</title>
+<meta name="description" content="Proposition d'accueil pour Swiss Army Knife : un TUI plein écran, la densité de listing de L'Établi dans le monde de la Console.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%23e63329%22%2F%3E%3Cpath%20d%3D%22M10%203h4v7h7v4h-7v7h-4v-7H3v-4h7z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<meta name="color-scheme" content="dark">
+<style>
+/* A blend of proposals 1 and 4. Monospace kills density: dropping the grid of
+   "L'Établi" into the window of "Console" while switching typeface halfway
+   would give a limp hybrid. The honest synthesis is a TUI — fzf, lazygit and
+   ranger are monospace AND dense. A single visual world, committed to, like
+   proposal 4: every colour is set explicitly. */
+:root {
+  --ground: #0a0f14;
+  --ground-2: #0d141b;
+  --pane: #111a23;
+  --pane-2: #16212c;
+  --sel: #1b2b38;
+  --line: #1e2a35;
+  --line-hi: #2c3d4c;
+  --phosphor: #ffb454;
+  --phosphor-dim: #a8763a;
+  --fg: #d6e0e8;
+  --fg-2: #8b9aa8;
+  --fg-3: #5d6b78;
+  --ok: #5ec27a;
+  --cyan: #6fc3d6;
+  --red: #ff5b4d;
+  --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--ground); color: var(--fg);
+  font-family: var(--mono); font-size: 13px; line-height: 1.5;
+  min-height: 100vh; display: flex; flex-direction: column;
+}
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--phosphor); outline-offset: -2px; }
+
+/* --------------------------- Status bar (top) ----------------------------- */
+.statusbar {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 6px 14px; background: var(--pane); border-bottom: 1px solid var(--line);
+  font-size: 12px; color: var(--fg-2); flex: none;
+}
+.statusbar .session {
+  background: var(--phosphor); color: var(--ground); font-weight: 700;
+  padding: 1px 9px; border-radius: 2px;
+}
+.statusbar .grow { flex: 1; }
+.statusbar .ok { color: var(--ok); }
+.statusbar .n { color: var(--fg); font-variant-numeric: tabular-nums; }
+.statusbar .crumb { color: var(--fg-3); }
+
+/* --------------------------------- Header --------------------------------- */
+.head { padding: 16px 16px 0; flex: none; }
+.title {
+  display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 0 10px;
+}
+.title .logo {
+  color: var(--phosphor); font-size: 15px; font-weight: 700; letter-spacing: .18em;
+}
+.title .cross {
+  display: inline-block; width: 15px; height: 15px; vertical-align: -2px;
+  background: #e63329; color: #fff; margin-right: 8px; border-radius: 2px;
+}
+.title .cross svg { width: 11px; height: 11px; margin: 2px; }
+.title .sep { color: var(--line-hi); }
+.title .claim { color: var(--fg-2); font-size: 12.5px; }
+.title .claim b { color: var(--fg); font-weight: 600; }
+
+/* The boot log of no. 4, compressed onto one line: the verdict stays, without
+   eating into the listing. */
+.verdict {
+  display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center;
+  padding: 8px 12px; margin-bottom: 12px;
+  border: 1px solid #24422f; background: #0d1f15; border-radius: 5px;
+  font-size: 12.5px; color: var(--fg-2);
+}
+.verdict .chk { color: var(--ok); }
+.verdict .chk b { color: var(--fg); font-weight: 600; }
+.verdict a { color: var(--cyan); margin-left: auto; }
+.verdict a:hover { text-decoration: underline; }
+
+/* --------------------------------- Prompt --------------------------------- */
+.prompt {
+  display: flex; align-items: center; gap: 10px;
+  border: 1px solid var(--line-hi); border-radius: 5px; background: var(--pane);
+  padding: 0 12px;
+}
+.prompt:focus-within { border-color: var(--phosphor-dim); background: var(--pane-2); }
+.prompt .ps1 { color: var(--phosphor); flex: none; font-weight: 700; }
+#q {
+  flex: 1; min-width: 0; border: 0; background: none; color: var(--fg);
+  font-family: inherit; font-size: 14px; padding: 10px 0; caret-color: var(--phosphor);
+}
+#q:focus { outline: none; }
+#q::placeholder { color: var(--fg-3); }
+.prompt .count { flex: none; color: var(--fg-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------- Tabs ---------------------------------- */
+.tabs {
+  display: flex; gap: 2px; overflow-x: auto; padding: 10px 0 0;
+  scrollbar-width: thin;
+}
+.tab {
+  flex: none; font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap;
+  background: none; border: 0; border-bottom: 2px solid transparent;
+  color: var(--fg-3); padding: 6px 11px 5px;
+}
+.tab:hover { color: var(--fg-2); background: var(--pane); }
+.tab[aria-selected="true"] { color: var(--phosphor); border-bottom-color: var(--phosphor); background: var(--pane); }
+.tab .key { color: var(--line-hi); margin-right: 6px; }
+.tab[aria-selected="true"] .key { color: var(--phosphor-dim); }
+.tab .n { color: var(--fg-3); margin-left: 6px; font-variant-numeric: tabular-nums; }
+
+/* -------------------------------- Listing --------------------------------- */
+/* Families flow down columns instead of each starting its own grid: a family
+   of 2 tools no longer leaves 2 empty cells behind it, and all 27 tools fit in
+   a single glance. */
+.list { flex: 1; padding: 8px 16px 30px; column-width: 330px; column-gap: 24px; }
+.fam { break-inside: avoid; margin: 0 0 15px; }
+.fam-head {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--fg-3); font-size: 11.5px; text-transform: uppercase; letter-spacing: .12em;
+  margin-bottom: 5px;
+}
+.fam-head .rule { flex: 1; height: 1px; background: var(--line); }
+.fam-head .n { font-variant-numeric: tabular-nums; letter-spacing: 0; }
+
+/* Two lines per tool, like the cells of proposal 1. */
+.cell {
+  display: block; padding: 5px 9px 6px; border-radius: 4px;
+  border-left: 2px solid transparent;
+}
+.cell:hover { background: var(--pane); }
+.cell[data-sel="true"] { background: var(--sel); border-left-color: var(--phosphor); }
+.cell .top { display: flex; align-items: baseline; gap: 8px; }
+.cell .caret { color: transparent; flex: none; }
+.cell[data-sel="true"] .caret { color: var(--phosphor); }
+.cell .nm { color: var(--fg); font-weight: 600; }
+.cell[data-sel="true"] .nm { color: var(--phosphor); }
+.cell .id { color: var(--fg-3); font-size: 12px; }
+.cell .ds {
+  display: block; color: var(--fg-3); font-size: 12px; padding-left: 16px;
+  line-height: 1.4;
+}
+.cell[data-sel="true"] .ds { color: var(--fg-2); }
+.cell mark { background: #3a2a10; color: #ffd39b; border-radius: 2px; padding: 0 1px; }
+.none { color: var(--fg-3); padding: 30px 10px; }
+.none b { color: var(--fg-2); font-weight: 600; }
+
+/* --------------------------- Status bar (bottom) -------------------------- */
+.keyline {
+  position: sticky; bottom: 0; flex: none;
+  display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap;
+  padding: 6px 14px; background: var(--pane); border-top: 1px solid var(--line);
+  font-size: 12px; color: var(--fg-3);
+}
+.keyline .mode {
+  background: var(--ok); color: var(--ground); font-weight: 700; padding: 1px 9px; border-radius: 2px;
+}
+.keyline kbd {
+  font-family: inherit; font-size: 11px; color: var(--fg-2);
+  border: 1px solid var(--line-hi); border-radius: 3px; padding: 0 5px;
+}
+.keyline .grow { flex: 1; }
+
+@media (max-width: 700px) {
+  .statusbar .crumb, .keyline .opt { display: none; }
+  .list { column-width: auto; columns: 1; }
+  .verdict a { margin-left: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .prompt .cursor { animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+}
+</style>
+</head>
+<body>
+
+<div class="statusbar">
+  <span class="session">sak</span>
+  <span class="crumb">~/swissarmy.morve.us</span>
+  <span class="grow"></span>
+  <span><span class="n" id="sb-tools"></span> outils · <span class="n" id="sb-fams"></span> familles</span>
+  <span class="ok">● 0 requête sortante</span>
+  <span class="ok">✓ hors ligne</span>
+</div>
+
+<div class="head">
+  <h1 class="title">
+    <span class="logo"><span class="cross" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="currentColor"/></svg></span>SWISS ARMY KNIFE</span>
+    <span class="sep">│</span>
+    <span class="claim">boîte à outils <b>locale</b> — ce que tu tapes ne quitte pas la machine</span>
+  </h1>
+
+  <p class="verdict">
+    <span class="chk">✓ <b>0</b> requête vers un tiers</span>
+    <span class="chk">✓ <b>0</b> cookie</span>
+    <span class="chk">✓ <b>0</b> traceur</span>
+    <span class="chk">✓ application en cache, utilisable <b>sans réseau</b></span>
+    <a href="#">→ ouvrir le moniteur</a>
+  </p>
+
+  <label class="prompt" for="q">
+    <span class="ps1">sak ❯</span>
+    <input id="q" type="search" placeholder="filtrer : base64, jwt, cron, mot de passe…" autocomplete="off" spellcheck="false" autofocus>
+    <span class="count" id="count"></span>
+  </label>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Familles d'outils"></nav>
+</div>
+
+<main class="list" id="list"></main>
+
+<div class="keyline">
+  <span class="mode">FILTRE</span>
+  <span id="pos"></span>
+  <span class="grow"></span>
+  <span><kbd>↑</kbd><kbd>↓</kbd> naviguer</span>
+  <span><kbd>↵</kbd> ouvrir</span>
+  <span class="opt"><kbd>Tab</kbd> compléter</span>
+  <span class="opt"><kbd>⌥</kbd><kbd>1</kbd>–<kbd>9</kbd> familles</span>
+  <span><kbd>Échap</kbd> effacer</span>
+</div>
+
+<script src="tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  var TOOLS = window.SAK_TOOLS, CATS = window.SAK_CATEGORIES;
+  var list = document.getElementById('list');
+  var tabs = document.getElementById('tabs');
+  var q = document.getElementById('q');
+  var countEl = document.getElementById('count');
+  var posEl = document.getElementById('pos');
+
+  var family = '';        // '' = all
+  var sel = 0;            // index into the visible list, flattened
+  var visible = [];       // tools displayed, in grid order
+
+  document.getElementById('sb-tools').textContent = TOOLS.length;
+  document.getElementById('sb-fams').textContent = CATS.length;
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  /* Highlights the input without ever putting data through innerHTML. */
+  function highlight(text, needle) {
+    var frag = document.createDocumentFragment();
+    if (!needle) { frag.appendChild(document.createTextNode(text)); return frag; }
+    var lower = text.toLowerCase(), i = lower.indexOf(needle), from = 0;
+    while (i !== -1) {
+      frag.appendChild(document.createTextNode(text.slice(from, i)));
+      frag.appendChild(el('mark', null, text.slice(i, i + needle.length)));
+      from = i + needle.length;
+      i = lower.indexOf(needle, from);
+    }
+    frag.appendChild(document.createTextNode(text.slice(from)));
+    return frag;
+  }
+
+  function matches(t, needle) {
+    if (!needle) return true;
+    return (t.id + ' ' + t.name + ' ' + t.category + ' ' + t.desc).toLowerCase().indexOf(needle) !== -1;
+  }
+
+  function buildTabs() {
+    var all = el('button', 'tab');
+    all.type = 'button'; all.setAttribute('role', 'tab');
+    all.appendChild(el('span', 'key', '0'));
+    all.appendChild(document.createTextNode('tout'));
+    all.appendChild(el('span', 'n', String(TOOLS.length)));
+    all.onclick = function () { family = ''; sel = 0; paint(); };
+    tabs.appendChild(all);
+
+    CATS.forEach(function (c, i) {
+      var n = TOOLS.filter(function (t) { return t.category === c; }).length;
+      if (!n) return;
+      var b = el('button', 'tab');
+      b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.cat = c;
+      b.appendChild(el('span', 'key', String(i + 1)));
+      b.appendChild(document.createTextNode(c.toLowerCase()));
+      b.appendChild(el('span', 'n', String(n)));
+      b.onclick = function () { family = family === c ? '' : c; sel = 0; paint(); };
+      tabs.appendChild(b);
+    });
+  }
+
+  function cell(t, needle, index) {
+    var a = el('a', 'cell');
+    a.href = '#/' + t.id;
+    a.dataset.i = index;
+    var top = el('div', 'top');
+    top.appendChild(el('span', 'caret', '❯'));
+    var nm = el('span', 'nm'); nm.appendChild(highlight(t.name, needle));
+    top.appendChild(nm);
+    var id = el('span', 'id'); id.appendChild(highlight(t.id, needle));
+    top.appendChild(id);
+    a.appendChild(top);
+    a.appendChild(el('span', 'ds', t.desc));
+    a.onmousemove = function () {
+      if (sel !== index) { sel = index; mark(); }
+    };
+    return a;
+  }
+
+  function mark() {
+    var cells = list.querySelectorAll('.cell');
+    for (var i = 0; i < cells.length; i++) {
+      cells[i].dataset.sel = String(i === sel);
+    }
+    posEl.textContent = visible.length ? (sel + 1) + '/' + visible.length : '0/0';
+    if (cells[sel]) cells[sel].scrollIntoView({ block: 'nearest' });
+  }
+
+  function paint() {
+    var needle = q.value.trim().toLowerCase();
+
+    Array.prototype.forEach.call(tabs.children, function (b) {
+      b.setAttribute('aria-selected', String((b.dataset.cat || '') === family));
+    });
+
+    visible = [];
+    list.textContent = '';
+
+    CATS.forEach(function (c) {
+      if (family && c !== family) return;
+      var sub = TOOLS.filter(function (t) { return t.category === c && matches(t, needle); });
+      if (!sub.length) return;
+
+      var sec = el('section', 'fam');
+      var head = el('div', 'fam-head');
+      head.appendChild(el('span', null, c));
+      head.appendChild(el('span', 'rule'));
+      head.appendChild(el('span', 'n', String(sub.length)));
+      sec.appendChild(head);
+
+      var grid = el('div', 'grid');
+      sub.forEach(function (t) {
+        grid.appendChild(cell(t, needle, visible.length));
+        visible.push(t);
+      });
+      sec.appendChild(grid);
+      list.appendChild(sec);
+    });
+
+    countEl.textContent = visible.length + '/' + TOOLS.length;
+
+    if (!visible.length) {
+      var p = el('p', 'none');
+      p.appendChild(document.createTextNode('sak: aucun outil ne correspond à '));
+      p.appendChild(el('b', null, '« ' + q.value.trim() + ' »'));
+      list.appendChild(p);
+    }
+
+    if (sel >= visible.length) sel = Math.max(0, visible.length - 1);
+    mark();
+  }
+
+  buildTabs();
+  paint();
+
+  q.addEventListener('input', function () { sel = 0; paint(); });
+
+  document.addEventListener('keydown', function (e) {
+    // ⌥1–9: move from one family to the next without leaving the keyboard.
+    if (e.altKey && /^[0-9]$/.test(e.key)) {
+      e.preventDefault();
+      var i = Number(e.key);
+      family = i === 0 ? '' : (CATS[i - 1] || '');
+      sel = 0; paint();
+      return;
+    }
+    if (e.key === 'ArrowDown') {
+      e.preventDefault(); sel = Math.min(visible.length - 1, sel + 1); mark();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault(); sel = Math.max(0, sel - 1); mark();
+    } else if (e.key === 'Enter' && visible[sel]) {
+      e.preventDefault(); location.hash = '#/' + visible[sel].id;
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      if (q.value) { q.value = ''; sel = 0; paint(); }
+      else if (family) { family = ''; sel = 0; paint(); }
+      q.focus();
+    } else if (e.key === 'Tab' && !e.shiftKey && visible[sel]) {
+      e.preventDefault(); q.value = visible[sel].id; sel = 0; paint(); q.focus();
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault(); q.focus(); q.select();
+    }
+  });
+})();
+</script>
+</body>
+</html>

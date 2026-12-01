@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette 3 — Le Couteau</title>
+<meta name="description" content="Proposition d'accueil pour Swiss Army Knife : l'objet lui-même, une lame dépliée par famille d'outils.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%23e63329%22%2F%3E%3Cpath%20d%3D%22M10%203h4v7h7v4h-7v7h-4v-7H3v-4h7z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<meta name="color-scheme" content="dark">
+<style>
+:root {
+  --ground: #14161a;
+  --ground-2: #1b1e24;
+  --ground-3: #23272e;
+  --line: #31363f;
+  --fg: #eef0f3;
+  --fg-2: #a7aeb9;
+  --fg-3: #757d89;
+  --enamel: #c8102e;
+  --enamel-hi: #e63329;
+  --steel-1: #cfd6de;
+  --steel-2: #8e98a6;
+  --steel-3: #5d6674;
+  --brass: #d8a24a;
+  --cond: "Helvetica Neue", "Arial Narrow", Arial, "Liberation Sans", system-ui, sans-serif;
+  --ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--ground); color: var(--fg);
+  font-family: var(--ui); font-size: 15px; line-height: 1.5;
+  background-image:
+    radial-gradient(900px 500px at 78% -10%, rgba(200, 16, 46, .16), transparent 60%),
+    radial-gradient(700px 400px at 8% 110%, rgba(141, 152, 166, .10), transparent 62%);
+  background-attachment: fixed;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px 80px; }
+
+/* ---------------------------------- Head ---------------------------------- */
+.top {
+  display: flex; align-items: center; gap: 14px; padding: 22px 0;
+}
+.emblem {
+  width: 28px; height: 28px; flex: none; border-radius: 6px;
+  background: var(--enamel-hi); color: #fff; display: grid; place-items: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 4px 14px -6px rgba(230, 51, 41, .8);
+}
+.emblem svg { width: 16px; height: 16px; }
+.top h1 {
+  margin: 0; font-family: var(--cond); font-size: 18px; font-weight: 700;
+  letter-spacing: .01em; text-transform: uppercase;
+}
+.top .grow { flex: 1; }
+.top nav { display: flex; gap: 18px; font-size: 13px; color: var(--fg-2); }
+.top nav a { text-decoration: none; }
+.top nav a:hover { color: var(--fg); }
+
+/* --------------------------------- Stage ---------------------------------- */
+.stage {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: 40px; align-items: center; padding: 26px 0 10px;
+}
+.pitch .eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px;
+  font-size: 11.5px; text-transform: uppercase; letter-spacing: .14em;
+  color: var(--brass); font-weight: 700;
+}
+.pitch .eyebrow::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--brass); box-shadow: 0 0 0 4px rgba(216, 162, 74, .18);
+}
+.pitch h2 {
+  margin: 0; font-family: var(--cond);
+  font-size: clamp(38px, 5.6vw, 66px); line-height: .96;
+  font-weight: 700; letter-spacing: -.02em; text-wrap: balance;
+}
+.pitch h2 em { font-style: normal; color: var(--enamel-hi); }
+.pitch p { margin: 20px 0 0; max-width: 46ch; color: var(--fg-2); font-size: 16px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.btn {
+  font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer;
+  padding: 12px 20px; border-radius: 8px; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 9px;
+  border: 1px solid transparent; transition: transform 120ms ease, background 120ms ease;
+}
+.btn.primary {
+  background: linear-gradient(180deg, var(--enamel-hi), var(--enamel)); color: #fff;
+  box-shadow: 0 10px 26px -14px rgba(230, 51, 41, .9);
+}
+.btn.ghost { border-color: var(--line); background: var(--ground-2); color: var(--fg-2); }
+.btn:hover { transform: translateY(-1px); }
+.btn.ghost:hover { color: var(--fg); border-color: var(--steel-3); }
+
+.knife { width: 100%; height: auto; display: block; overflow: visible; }
+.blade { cursor: pointer; transition: transform 420ms cubic-bezier(.2, .8, .2, 1); transform-box: fill-box; }
+.blade-body { transition: filter 180ms ease; }
+.blade:hover .blade-body, .blade[data-on="true"] .blade-body { filter: brightness(1.18); }
+.blade-label {
+  font-family: var(--cond); font-size: 13px; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase; fill: var(--ground);
+  pointer-events: none;
+}
+.blade[data-on="true"] .blade-label { fill: #fff; }
+.blade-tally { font-family: var(--mono); font-size: 10px; fill: var(--ground); opacity: .6; pointer-events: none; }
+.blade[data-on="true"] .blade-tally { fill: #fff; opacity: .8; }
+
+/* --------------------------------- Drawer --------------------------------- */
+.drawer {
+  margin-top: 34px; background: var(--ground-2);
+  border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+}
+.drawer-head {
+  display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+  padding: 16px 20px; border-bottom: 1px solid var(--line); background: var(--ground-3);
+}
+.drawer-head h3 {
+  margin: 0; font-family: var(--cond); font-size: 17px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .05em;
+}
+.drawer-head .n { font-family: var(--mono); font-size: 12px; color: var(--fg-3); }
+.drawer-head .hint { margin-left: auto; font-size: 12.5px; color: var(--fg-3); }
+.drawer-body {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px; padding: 16px 20px 20px;
+}
+.card {
+  display: flex; gap: 12px; align-items: flex-start; text-decoration: none;
+  padding: 12px 13px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--ground); transition: border-color 140ms ease, transform 140ms ease;
+}
+.card:hover { border-color: var(--enamel-hi); transform: translateY(-2px); }
+.card .ic {
+  width: 32px; height: 32px; flex: none; border-radius: 8px; display: grid; place-items: center;
+  background: linear-gradient(180deg, var(--steel-2), var(--steel-3)); color: var(--ground);
+}
+.card .ic svg { width: 17px; height: 17px; }
+.card .nm { display: block; font-weight: 650; font-size: 14px; }
+.card .ds { display: block; font-size: 12.5px; color: var(--fg-3); line-height: 1.4; }
+
+/* --------------------------------- Banner --------------------------------- */
+.strip {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1px; margin-top: 40px; background: var(--line);
+  border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+}
+.strip > div { background: var(--ground-2); padding: 18px 20px; }
+.strip .v {
+  font-family: var(--cond); font-size: 26px; font-weight: 700; letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
+}
+.strip .v.red { color: var(--enamel-hi); }
+.strip .k { font-size: 12.5px; color: var(--fg-3); margin-top: 3px; }
+
+.foot {
+  margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 12.5px; color: var(--fg-3);
+}
+
+@media (max-width: 900px) {
+  .stage { grid-template-columns: 1fr; gap: 20px; }
+  .knife-holder { order: -1; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 16px 60px; }
+  .drawer-head .hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blade, .btn, .card { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <span class="emblem" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="currentColor"/></svg></span>
+    <h1>Swiss Army Knife</h1>
+    <span class="grow"></span>
+    <nav>
+      <a href="#">Confidentialité</a>
+      <a href="#">Réglages</a>
+      <a href="#">Source</a>
+    </nav>
+  </header>
+
+  <section class="stage">
+    <div class="pitch">
+      <p class="eyebrow">Rien ne sort de la poche</p>
+      <h2>Neuf lames.<br>Vingt-sept outils.<br><em>Zéro serveur.</em></h2>
+      <p>
+        Déplie une lame : tu tombes sur les outils de la famille. Tout tourne dans l'onglet,
+        se souvient tout seul, et continue de marcher quand le réseau te lâche.
+      </p>
+      <div class="cta">
+        <button class="btn primary" type="button">Chercher un outil</button>
+        <a class="btn ghost" href="#">Voir la promesse tenue</a>
+      </div>
+    </div>
+
+    <div class="knife-holder">
+      <svg class="knife" id="knife" viewBox="0 0 640 470" role="img" aria-label="Couteau suisse dont chaque lame porte une famille d'outils">
+        <defs>
+          <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e2e8ef"/>
+            <stop offset=".45" stop-color="#aab3c0"/>
+            <stop offset="1" stop-color="#6d7683"/>
+          </linearGradient>
+          <linearGradient id="steel-on" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ff8a80"/>
+            <stop offset=".5" stop-color="#e63329"/>
+            <stop offset="1" stop-color="#9c0c23"/>
+          </linearGradient>
+          <linearGradient id="enamel" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e63329"/>
+            <stop offset="1" stop-color="#9c0c23"/>
+          </linearGradient>
+        </defs>
+
+        <g id="blades"></g>
+
+        <!-- Handle -->
+        <g id="handle">
+          <rect x="300" y="320" width="300" height="60" rx="30" fill="url(#enamel)"/>
+          <rect x="300" y="320" width="300" height="60" rx="30" fill="none" stroke="rgba(255,255,255,.22)"/>
+          <rect x="308" y="328" width="284" height="16" rx="8" fill="rgba(255,255,255,.14)"/>
+          <path d="M438 336h14v10h10v14h-10v10h-14v-10h-10v-14h10z" fill="#fff"/>
+          <circle cx="300" cy="350" r="9" fill="#4a4f58"/>
+          <circle cx="300" cy="350" r="4" fill="#8e98a6"/>
+          <circle cx="578" cy="350" r="7" fill="#4a4f58"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="drawer">
+    <div class="drawer-head">
+      <h3 id="fam-name">Encodage</h3>
+      <span class="n" id="fam-count"></span>
+      <span class="hint">Clique une lame pour changer de famille</span>
+    </div>
+    <div class="drawer-body" id="fam-tools"></div>
+  </section>
+
+  <section class="strip" aria-label="Chiffres">
+    <div><div class="v">27</div><div class="k">outils dans la poche</div></div>
+    <div><div class="v red">0</div><div class="k">requête après chargement</div></div>
+    <div><div class="v">9</div><div class="k">familles, une par lame</div></div>
+    <div><div class="v">∞</div><div class="k">usages hors ligne</div></div>
+  </section>
+
+  <footer class="foot">
+    <span>swissarmy.morve.us</span>
+    <span>Aucun compte, aucun cookie, aucune télémétrie</span>
+    <span>Licence MIT</span>
+  </footer>
+</div>
+
+<script src="tools.js"></script>
+<script src="icons.js"></script>
+<script>
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var TOOLS = window.SAK_TOOLS, CATS = window.SAK_CATEGORIES, icon = window.SAK_ICON;
+  var PIVOT_X = 300, PIVOT_Y = 350;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var families = CATS.map(function (c) {
+    return { name: c, tools: TOOLS.filter(function (t) { return t.category === c; }) };
+  }).filter(function (f) { return f.tools.length; });
+
+  var bladesG = document.getElementById('blades');
+  var nameEl = document.getElementById('fam-name');
+  var countEl = document.getElementById('fam-count');
+  var toolsEl = document.getElementById('fam-tools');
+  var blades = [];
+
+  /* The blade is drawn pointing right, then rotated: an even fan from -22°
+     (nearly folded onto the handle) to -156° (fully open). */
+  function angleOf(i) {
+    var from = -22, to = -156;
+    return from + (to - from) * (i / (families.length - 1));
+  }
+
+  function bladePath(len) {
+    var half = 15;
+    return 'M0 ' + -half +
+           'L' + (len - 46) + ' ' + (-half + 5) +
+           'Q' + len + ' ' + (-half + 9) + ' ' + len + ' 0' +
+           'Q' + len + ' ' + (half - 9) + ' ' + (len - 46) + ' ' + (half - 5) +
+           'L0 ' + half + 'Z';
+  }
+
+  families.forEach(function (fam, i) {
+    var len = 174 + (i % 3) * 20;
+    var g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'blade');
+    g.setAttribute('tabindex', '0');
+    g.setAttribute('role', 'button');
+    g.setAttribute('aria-label', fam.name + ', ' + fam.tools.length + ' outils');
+    g.dataset.i = i;
+    g.dataset.angle = angleOf(i);
+    g.dataset.len = len;
+
+    var body = document.createElementNS(NS, 'path');
+    body.setAttribute('class', 'blade-body');
+    body.setAttribute('d', bladePath(len));
+    body.setAttribute('fill', 'url(#steel)');
+
+    var label = document.createElementNS(NS, 'text');
+    label.setAttribute('class', 'blade-label');
+    label.setAttribute('x', String(len - 40));
+    label.setAttribute('y', '4');
+    label.setAttribute('text-anchor', 'end');
+    label.textContent = fam.name;
+
+    var tally = document.createElementNS(NS, 'text');
+    tally.setAttribute('class', 'blade-tally');
+    tally.setAttribute('x', String(len - 22));
+    tally.setAttribute('y', '4');
+    tally.setAttribute('text-anchor', 'end');
+    tally.textContent = fam.tools.length;
+
+    var inner = document.createElementNS(NS, 'g');
+    inner.appendChild(body);
+    inner.appendChild(label);
+    inner.appendChild(tally);
+    g.appendChild(inner);
+
+    /* Labels on steeply tilted blades would read upside down: we flip them
+       around their own midpoint to keep them readable. */
+    var a = angleOf(i);
+    if (a < -90) {
+      label.setAttribute('transform', 'rotate(180 ' + (len - 40) + ' 0)');
+      label.setAttribute('text-anchor', 'start');
+      tally.setAttribute('transform', 'rotate(180 ' + (len - 22) + ' 0)');
+      tally.setAttribute('text-anchor', 'start');
+    }
+
+    g.addEventListener('click', function () { select(i); });
+    g.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(i); }
+    });
+    bladesG.appendChild(g);
+    blades.push(g);
+  });
+
+  function place(g, angle) {
+    g.setAttribute('transform',
+      'translate(' + PIVOT_X + ' ' + PIVOT_Y + ') rotate(' + angle + ')');
+  }
+
+  function select(i) {
+    blades.forEach(function (g, j) {
+      var on = j === i;
+      g.dataset.on = String(on);
+      g.querySelector('.blade-body').setAttribute('fill', on ? 'url(#steel-on)' : 'url(#steel)');
+      place(g, Number(g.dataset.angle) + (on ? -6 : 0));
+    });
+    // In SVG, document order is paint order: the selected blade goes last so
+    // it does not stay underneath its neighbours.
+    bladesG.appendChild(blades[i]);
+    render(families[i]);
+  }
+
+  function render(fam) {
+    nameEl.textContent = fam.name;
+    countEl.textContent = fam.tools.length + (fam.tools.length > 1 ? ' outils' : ' outil');
+    toolsEl.textContent = '';
+    fam.tools.forEach(function (t) {
+      var a = document.createElement('a');
+      a.className = 'card'; a.href = '#/' + t.id;
+      var ic = document.createElement('span'); ic.className = 'ic'; ic.appendChild(icon(t.icon));
+      var box = document.createElement('span');
+      var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = t.name;
+      var ds = document.createElement('span'); ds.className = 'ds'; ds.textContent = t.desc;
+      box.appendChild(nm); box.appendChild(ds);
+      a.appendChild(ic); a.appendChild(box);
+      toolsEl.appendChild(a);
+    });
+  }
+
+  /* Opening: the blades come out of the handle one after another. */
+  blades.forEach(function (g) { place(g, 0); });
+  if (reduce) {
+    select(0);
+  } else {
+    blades.forEach(function (g, j) {
+      setTimeout(function () { place(g, Number(g.dataset.angle)); }, 90 + j * 70);
+    });
+    setTimeout(function () { select(0); }, 90 + families.length * 70 + 160);
+  }
+})();
+</script>
+</body>
+</html>

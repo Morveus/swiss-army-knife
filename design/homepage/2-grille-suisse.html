@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette 2 — Grille suisse</title>
+<meta name="description" content="Proposition d'accueil pour Swiss Army Knife : affiche typographique suisse, index d'outils réglé au cordeau.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%23e63329%22%2F%3E%3Cpath%20d%3D%22M10%203h4v7h7v4h-7v7h-4v-7H3v-4h7z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<meta name="color-scheme" content="light dark">
+<style>
+:root {
+  --paper: #ffffff;
+  --paper-2: #f2f2f0;
+  --ink: #101010;
+  --ink-2: #55555a;
+  --ink-3: #8a8a90;
+  --rule: #101010;
+  --rule-soft: #d2d2d0;
+  --red: #e63329;
+  --red-ink: #c8102e;
+  --grot: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", system-ui, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0c0c0d;
+    --paper-2: #161618;
+    --ink: #f2f2f0;
+    --ink-2: #a8a8ae;
+    --ink-3: #71717a;
+    --rule: #f2f2f0;
+    --rule-soft: #2d2d31;
+    --red: #ff4b3e;
+    --red-ink: #ff6b5e;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0c0c0d;
+  --paper-2: #161618;
+  --ink: #f2f2f0;
+  --ink-2: #a8a8ae;
+  --ink-3: #71717a;
+  --rule: #f2f2f0;
+  --rule-soft: #2d2d31;
+  --red: #ff4b3e;
+  --red-ink: #ff6b5e;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--grot); font-size: 15px; line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+.sheet { max-width: 1240px; margin: 0 auto; padding: 0 28px 80px; }
+.g12 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 20px; }
+
+/* ---------------------------------- Head ---------------------------------- */
+.masthead {
+  display: flex; align-items: baseline; gap: 16px;
+  padding: 20px 0 12px;
+  border-bottom: 3px solid var(--rule);
+}
+.cross {
+  width: 22px; height: 22px; background: var(--red); color: var(--paper);
+  display: inline-grid; place-items: center; align-self: center; flex: none;
+}
+.cross svg { width: 14px; height: 14px; }
+.masthead h1 {
+  margin: 0; font-size: 17px; font-weight: 700;
+  letter-spacing: -.02em; text-transform: uppercase;
+}
+.masthead .grow { flex: 1; }
+.masthead nav { display: flex; gap: 20px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.masthead nav a { text-decoration: none; }
+.masthead nav a:hover { color: var(--red); }
+
+/* --------------------------------- Poster --------------------------------- */
+.poster { padding: 56px 0 0; }
+.poster .lead { grid-column: 1 / 9; }
+.poster .aside { grid-column: 9 / 13; }
+.display {
+  margin: 0; font-weight: 700;
+  font-size: clamp(46px, 9.2vw, 118px);
+  line-height: .88; letter-spacing: -.045em;
+  text-wrap: balance; hyphens: none;
+}
+.display .red { color: var(--red); }
+.display .zero { font-variant-numeric: tabular-nums; }
+.kicker {
+  margin: 0 0 22px; font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .16em; color: var(--red);
+}
+.standfirst {
+  margin: 30px 0 0; max-width: 44ch;
+  font-size: 18px; line-height: 1.5; color: var(--ink-2);
+}
+.aside .fact { border-top: 1px solid var(--rule-soft); padding: 12px 0 14px; }
+.aside .fact:first-child { border-top: 3px solid var(--rule); }
+.aside dt {
+  font-size: 11px; text-transform: uppercase; letter-spacing: .12em;
+  color: var(--ink-3); font-weight: 700;
+}
+.aside dd { margin: 4px 0 0; font-size: 14px; line-height: 1.4; }
+.aside dl { margin: 0; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
+.btn {
+  font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+  padding: 12px 22px; border: 2px solid var(--ink); background: none; color: var(--ink);
+  text-decoration: none; display: inline-flex; align-items: center; gap: 9px;
+  transition: background 120ms linear, color 120ms linear, border-color 120ms linear;
+}
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn.solid { background: var(--red); border-color: var(--red); color: #fff; }
+.btn.solid:hover { background: var(--red-ink); border-color: var(--red-ink); }
+
+/* --------------------------------- Banner --------------------------------- */
+.claims {
+  margin-top: 64px; padding-top: 14px;
+  border-top: 3px solid var(--rule); border-bottom: 1px solid var(--rule-soft);
+  padding-bottom: 22px;
+}
+.claim { grid-column: span 3; }
+.claim .no {
+  font-family: var(--mono); font-size: 11px; color: var(--red); font-weight: 700;
+  display: block; margin-bottom: 8px;
+}
+.claim h3 { margin: 0 0 5px; font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+.claim p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+
+/* ---------------------------------- Index --------------------------------- */
+.index-head {
+  display: flex; align-items: baseline; gap: 14px;
+  margin: 66px 0 0; padding-bottom: 10px; border-bottom: 3px solid var(--rule);
+}
+.index-head h2 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -.025em; }
+.index-head .count { font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin-left: auto; }
+
+.family { border-bottom: 1px solid var(--rule-soft); }
+.family-head { padding: 18px 0 10px; }
+.family-head .no {
+  grid-column: 1 / 2; font-family: var(--mono); font-size: 12px; color: var(--red); font-weight: 700;
+  padding-top: 3px;
+}
+.family-head h3 {
+  grid-column: 2 / 5; margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -.02em;
+}
+.family-head .tally {
+  grid-column: 5 / 6; font-family: var(--mono); font-size: 12px; color: var(--ink-3); padding-top: 4px;
+}
+.tools { grid-column: 6 / 13; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 20px; }
+.tool {
+  display: block; text-decoration: none; padding: 7px 0 8px;
+  border-top: 1px solid var(--rule-soft);
+}
+.tools .tool:first-child, .tools .tool:nth-child(2) { border-top: 0; }
+.tool .nm { font-size: 14px; font-weight: 600; letter-spacing: -.01em; }
+.tool .ds { display: block; font-size: 12.5px; color: var(--ink-3); line-height: 1.35; }
+.tool:hover .nm { color: var(--red); }
+.tool:hover .ds { color: var(--ink-2); }
+
+/* --------------------------------- Footer --------------------------------- */
+.colophon {
+  margin-top: 54px; padding-top: 14px; border-top: 3px solid var(--rule);
+  display: flex; flex-wrap: wrap; gap: 10px 28px;
+  font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-3);
+}
+
+@media (max-width: 980px) {
+  .poster .lead, .poster .aside { grid-column: 1 / 13; }
+  .poster .aside { margin-top: 38px; }
+  .claim { grid-column: span 6; padding-bottom: 18px; }
+  .family-head h3 { grid-column: 2 / 8; }
+  .family-head .tally { grid-column: 8 / 13; text-align: right; }
+  .tools { grid-column: 1 / 13; margin-top: 12px; }
+}
+@media (max-width: 600px) {
+  .sheet { padding: 0 18px 60px; }
+  .claim { grid-column: 1 / 13; }
+  .tools { grid-template-columns: 1fr; }
+  .tools .tool:nth-child(2) { border-top: 1px solid var(--rule-soft); }
+  .masthead nav .opt { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="masthead">
+    <span class="cross" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="currentColor"/></svg></span>
+    <h1>Swiss Army Knife</h1>
+    <span class="grow"></span>
+    <nav>
+      <a href="#">Outils</a>
+      <a href="#" class="opt">Confidentialité</a>
+      <a href="#" class="opt">Réglages</a>
+    </nav>
+  </header>
+
+  <section class="poster g12">
+    <div class="lead">
+      <p class="kicker">Hors ligne · sans compte · sans mouchard</p>
+      <h2 class="display">27&nbsp;outils.<br><span class="zero red">0</span> requête.</h2>
+      <p class="standfirst">
+        Encoder, hacher, comparer, planifier, découper. Tout se calcule dans l'onglet
+        que tu as ouvert. Après le premier chargement, la page ne parle plus à personne —
+        pas même à son propre serveur.
+      </p>
+      <div class="actions">
+        <button class="btn solid" type="button">Ouvrir la recherche</button>
+        <a class="btn" href="#">Vérifier la promesse</a>
+      </div>
+    </div>
+    <div class="aside">
+      <dl>
+        <div class="fact"><dt>Poids chargé</dt><dd>Moins de 300&nbsp;ko, une fois pour toutes.</dd></div>
+        <div class="fact"><dt>Réseau après chargement</dt><dd>Aucun appel. Le moniteur de la page le compte en direct.</dd></div>
+        <div class="fact"><dt>Sauvegarde</dt><dd>Continue, dans ce navigateur. Pas de bouton « enregistrer ».</dd></div>
+        <div class="fact"><dt>Sans réseau</dt><dd>Les 27 outils répondent quand même.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="claims g12" aria-label="Garanties">
+    <div class="claim">
+      <span class="no">01</span>
+      <h3>Aucune donnée envoyée</h3>
+      <p>Ce que tu tapes, colles ou déposes est traité par ton navigateur. Rien n'est transmis, ni ici ni ailleurs.</p>
+    </div>
+    <div class="claim">
+      <span class="no">02</span>
+      <h3>Fonctionne hors ligne</h3>
+      <p>L'application s'installe dans le navigateur à la première visite. Coupe le réseau : elle répond toujours.</p>
+    </div>
+    <div class="claim">
+      <span class="no">03</span>
+      <h3>Tout reste sur cet appareil</h3>
+      <p>Réglages, compteurs et contenu des outils sont écrits dans le stockage local, et nulle part ailleurs.</p>
+    </div>
+    <div class="claim">
+      <span class="no">04</span>
+      <h3>Ni compte, ni mouchard</h3>
+      <p>Pas d'inscription, pas de cookie, pas de télémétrie, pas de service tiers chargé dans la page.</p>
+    </div>
+  </section>
+
+  <div class="index-head">
+    <h2>Index</h2>
+    <span class="count" id="count"></span>
+  </div>
+  <main id="index"></main>
+
+  <footer class="colophon">
+    <span>Swiss Army Knife</span>
+    <span>swissarmy.morve.us</span>
+    <span>Modules ES servis tels quels — aucun bundler</span>
+    <span>Licence MIT</span>
+  </footer>
+</div>
+
+<script src="tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  var TOOLS = window.SAK_TOOLS, CATS = window.SAK_CATEGORIES;
+  var index = document.getElementById('index');
+
+  document.getElementById('count').textContent =
+    TOOLS.length + ' outils / ' + CATS.length + ' familles';
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  CATS.forEach(function (cat, i) {
+    var list = TOOLS.filter(function (t) { return t.category === cat; });
+    if (!list.length) return;
+
+    var section = el('section', 'family');
+    var head = el('div', 'family-head g12');
+    head.appendChild(el('span', 'no', String(i + 1).padStart(2, '0')));
+    head.appendChild(el('h3', null, cat));
+    head.appendChild(el('span', 'tally', list.length + (list.length > 1 ? ' outils' : ' outil')));
+
+    var tools = el('div', 'tools');
+    list.forEach(function (t) {
+      var a = el('a', 'tool'); a.href = '#/' + t.id;
+      a.appendChild(el('span', 'nm', t.name));
+      a.appendChild(el('span', 'ds', t.desc));
+      tools.appendChild(a);
+    });
+    head.appendChild(tools);
+    section.appendChild(head);
+    index.appendChild(section);
+  });
+})();
+</script>
+</body>
+</html>

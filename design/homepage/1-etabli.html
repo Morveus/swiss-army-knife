@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette 1 — L'Établi</title>
+<meta name="description" content="Proposition d'accueil pour Swiss Army Knife : un lanceur au clavier, la recherche en guise de page d'accueil.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%23e63329%22%2F%3E%3Cpath%20d%3D%22M10%203h4v7h7v4h-7v7h-4v-7H3v-4h7z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<meta name="color-scheme" content="light dark">
+<style>
+:root {
+  --bg: #f5f6f8;
+  --panel: #ffffff;
+  --panel-2: #eceef2;
+  --line: #d9dde4;
+  --line-soft: #e7eaef;
+  --fg: #14181f;
+  --fg-muted: #4d5766;
+  --fg-dim: #78828f;
+  --accent: #b06a05;
+  --accent-bg: #fdf3e2;
+  --accent-line: #eab866;
+  --logo-red: #e63329;
+  --ok: #2fa36b;
+  --shadow: 0 1px 2px rgba(20, 24, 31, .06), 0 8px 24px -18px rgba(20, 24, 31, .5);
+  --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+  --ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1116;
+    --panel: #151a21;
+    --panel-2: #1c222b;
+    --line: #2a323d;
+    --line-soft: #222933;
+    --fg: #e8ecf2;
+    --fg-muted: #a3adbb;
+    --fg-dim: #6f7987;
+    --accent: #e8a33d;
+    --accent-bg: #2a2113;
+    --accent-line: #5c4519;
+    --ok: #45c088;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 12px 30px -20px #000;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1116;
+  --panel: #151a21;
+  --panel-2: #1c222b;
+  --line: #2a323d;
+  --line-soft: #222933;
+  --fg: #e8ecf2;
+  --fg-muted: #a3adbb;
+  --fg-dim: #6f7987;
+  --accent: #e8a33d;
+  --accent-bg: #2a2113;
+  --accent-line: #5c4519;
+  --ok: #45c088;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 12px 30px -20px #000;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--ui); font-size: 14px; line-height: 1.5;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.shell { max-width: 1180px; margin: 0 auto; padding: 0 20px 72px; }
+
+/* -------------------------------- Top bar --------------------------------- */
+.bar {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 0 12px; background: var(--bg);
+  border-bottom: 1px solid var(--line-soft);
+}
+.mark {
+  width: 26px; height: 26px; flex: none; border-radius: 5px;
+  background: var(--logo-red); color: #fff;
+  display: grid; place-items: center;
+}
+.mark svg { width: 15px; height: 15px; }
+.wordmark { font-weight: 640; letter-spacing: -.015em; }
+.wordmark span { color: var(--fg-dim); font-weight: 400; }
+.bar .grow { flex: 1; }
+.state {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 12px; color: var(--fg-muted);
+  padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--panel);
+}
+.state b { font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; }
+.dot {
+  width: 6px; height: 6px; border-radius: 50%; flex: none;
+  background: var(--ok); box-shadow: 0 0 0 3px rgba(47, 163, 107, .18);
+}
+
+/* --------------------------------- Search --------------------------------- */
+.search-wrap { padding: 40px 0 8px; }
+.search {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 12px; padding: 0 16px;
+  box-shadow: var(--shadow);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.search:focus-within { border-color: var(--accent-line); box-shadow: var(--shadow), 0 0 0 3px var(--accent-bg); }
+.search > svg { width: 20px; height: 20px; color: var(--fg-dim); flex: none; }
+#q {
+  flex: 1; border: 0; background: none; color: var(--fg);
+  font-family: var(--ui); font-size: 22px; letter-spacing: -.01em;
+  padding: 18px 0; min-width: 0;
+}
+#q:focus { outline: none; }
+#q::placeholder { color: var(--fg-dim); }
+kbd {
+  font-family: var(--mono); font-size: 11px; color: var(--fg-muted);
+  border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px;
+  padding: 3px 6px; background: var(--panel-2); white-space: nowrap;
+}
+.hint {
+  display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center;
+  margin: 0; padding: 12px 4px 0; font-size: 12px; color: var(--fg-dim);
+}
+.hint .sep { color: var(--line); }
+
+/* -------------------------------- Families -------------------------------- */
+.rail {
+  display: flex; gap: 6px; overflow-x: auto; padding: 26px 0 18px;
+  scrollbar-width: thin;
+}
+.chip {
+  flex: none; font: inherit; font-size: 12.5px; cursor: pointer;
+  padding: 5px 12px; border-radius: 999px; white-space: nowrap;
+  border: 1px solid var(--line); background: var(--panel); color: var(--fg-muted);
+}
+.chip:hover { color: var(--fg); border-color: var(--fg-dim); }
+.chip[aria-pressed="true"] {
+  background: var(--accent-bg); border-color: var(--accent-line); color: var(--accent); font-weight: 600;
+}
+.chip .n { font-family: var(--mono); font-size: 11px; opacity: .65; margin-left: 6px; }
+
+/* --------------------------------- Grid ----------------------------------- */
+.group-title {
+  font-size: 11px; text-transform: uppercase; letter-spacing: .1em;
+  color: var(--fg-dim); font-weight: 600; margin: 8px 0 0;
+  padding: 22px 0 10px; border-top: 1px solid var(--line-soft);
+}
+.group:first-of-type .group-title { border-top: 0; margin-top: 0; padding-top: 6px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr)); gap: 8px; }
+.item {
+  display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start;
+  padding: 11px 13px; border: 1px solid transparent; border-radius: 9px;
+  color: inherit; text-decoration: none; background: transparent;
+  transition: background 100ms ease, border-color 100ms ease;
+}
+.item:hover { background: var(--panel); border-color: var(--line); }
+.item .ic {
+  width: 30px; height: 30px; border-radius: 7px; display: grid; place-items: center;
+  background: var(--panel-2); color: var(--fg-muted);
+}
+.item:hover .ic { background: var(--accent-bg); color: var(--accent); }
+.item .ic svg { width: 16px; height: 16px; }
+.item .nm { display: block; font-weight: 600; font-size: 13.5px; }
+.item .ds { display: block; color: var(--fg-dim); font-size: 12.5px; line-height: 1.4; }
+.item mark { background: var(--accent-bg); color: var(--accent); border-radius: 3px; padding: 0 1px; }
+.empty { padding: 40px 0; color: var(--fg-dim); }
+
+/* --------------------------------- Footer --------------------------------- */
+.foot {
+  margin-top: 46px; padding-top: 18px; border-top: 1px solid var(--line-soft);
+  display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center;
+  font-size: 12.5px; color: var(--fg-dim);
+}
+.foot a { color: var(--fg-muted); }
+@media (max-width: 620px) {
+  #q { font-size: 18px; padding: 15px 0; }
+  .hint .opt, .state { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="bar">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="currentColor"/></svg></span>
+    <span class="wordmark">Swiss Army Knife <span>— tout en local</span></span>
+    <span class="grow"></span>
+    <span class="state"><span class="dot" aria-hidden="true"></span><b>0</b>&nbsp;requête sortante · prêt hors ligne</span>
+  </header>
+
+  <div class="search-wrap">
+    <label class="search" for="q">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Que veux-tu faire ? base64, jwt, cron, mot de passe…" autocomplete="off" spellcheck="false" autofocus>
+      <kbd>Ctrl K</kbd>
+    </label>
+    <p class="hint">
+      <span><kbd>↑</kbd> <kbd>↓</kbd> parcourir</span>
+      <span class="sep">·</span>
+      <span><kbd>↵</kbd> ouvrir</span>
+      <span class="sep opt">·</span>
+      <span class="opt"><kbd>/</kbd> revenir ici depuis n'importe quel outil</span>
+    </p>
+  </div>
+
+  <nav class="rail" id="rail" aria-label="Familles d'outils"></nav>
+  <main id="results"></main>
+
+  <footer class="foot">
+    <span>27 outils · aucun compte · aucun cookie</span>
+    <a href="#">Confidentialité</a>
+    <a href="#">Réglages</a>
+  </footer>
+</div>
+
+<script src="tools.js"></script>
+<script src="icons.js"></script>
+<script>
+(function () {
+  'use strict';
+  var TOOLS = window.SAK_TOOLS, CATS = window.SAK_CATEGORIES, svg = window.SAK_ICON;
+  var results = document.getElementById('results');
+  var rail = document.getElementById('rail');
+  var q = document.getElementById('q');
+  var family = '';
+
+  function el(tag, cls) { var n = document.createElement(tag); if (cls) n.className = cls; return n; }
+
+  /* Highlights the input without ever putting typed data through innerHTML. */
+  function highlight(text, needle) {
+    var frag = document.createDocumentFragment();
+    if (!needle) { frag.appendChild(document.createTextNode(text)); return frag; }
+    var lower = text.toLowerCase(), i = lower.indexOf(needle), from = 0;
+    while (i !== -1) {
+      frag.appendChild(document.createTextNode(text.slice(from, i)));
+      var m = el('mark'); m.textContent = text.slice(i, i + needle.length);
+      frag.appendChild(m);
+      from = i + needle.length;
+      i = lower.indexOf(needle, from);
+    }
+    frag.appendChild(document.createTextNode(text.slice(from)));
+    return frag;
+  }
+
+  function card(tool, needle) {
+    var a = el('a', 'item'); a.href = '#/' + tool.id;
+    var ic = el('span', 'ic'); ic.appendChild(svg(tool.icon));
+    var body = el('span');
+    var nm = el('span', 'nm'); nm.appendChild(highlight(tool.name, needle));
+    var ds = el('span', 'ds'); ds.textContent = tool.desc;
+    body.appendChild(nm); body.appendChild(ds);
+    a.appendChild(ic); a.appendChild(body);
+    return a;
+  }
+
+  function buildRail() {
+    var all = el('button', 'chip'); all.type = 'button'; all.textContent = 'Tout';
+    var n = el('span', 'n'); n.textContent = TOOLS.length; all.appendChild(n);
+    all.onclick = function () { family = ''; paint(); };
+    rail.appendChild(all);
+    CATS.forEach(function (c) {
+      var count = TOOLS.filter(function (t) { return t.category === c; }).length;
+      if (!count) return;
+      var b = el('button', 'chip'); b.type = 'button'; b.textContent = c;
+      var s = el('span', 'n'); s.textContent = count; b.appendChild(s);
+      b.onclick = function () { family = family === c ? '' : c; paint(); };
+      b.dataset.cat = c;
+      rail.appendChild(b);
+    });
+  }
+
+  function paint() {
+    var needle = q.value.trim().toLowerCase();
+    Array.prototype.forEach.call(rail.children, function (b) {
+      b.setAttribute('aria-pressed', String((b.dataset.cat || '') === family));
+    });
+    var list = TOOLS.filter(function (t) {
+      if (family && t.category !== family) return false;
+      if (!needle) return true;
+      return (t.name + ' ' + t.category + ' ' + t.desc + ' ' + t.id).toLowerCase().indexOf(needle) !== -1;
+    });
+    results.textContent = '';
+    if (!list.length) {
+      var e = el('p', 'empty'); e.textContent = 'Aucun outil ne correspond à « ' + q.value + ' ».';
+      results.appendChild(e); return;
+    }
+    CATS.forEach(function (c) {
+      var sub = list.filter(function (t) { return t.category === c; });
+      if (!sub.length) return;
+      var g = el('section', 'group');
+      var h = el('h2', 'group-title'); h.textContent = c;
+      var grid = el('div', 'grid');
+      sub.forEach(function (t) { grid.appendChild(card(t, needle)); });
+      g.appendChild(h); g.appendChild(grid);
+      results.appendChild(g);
+    });
+  }
+
+  buildRail();
+  paint();
+  q.addEventListener('input', paint);
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); q.focus(); q.select(); }
+  });
+})();
+</script>
+</body>
+</html>

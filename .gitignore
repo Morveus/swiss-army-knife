@@ -1,0 +1,12 @@
+node_modules/
+*.log
+
+# Vendorisées à la construction de l'image (voir le Dockerfile), jamais
+# commitées : le moteur ffmpeg.wasm, pdf.js et pdf-lib. Les déposer ici à la
+# main est la façon de faire tourner les outils qui en dépendent en local.
+/public/vendor/ffmpeg/
+/public/vendor/util/
+/public/vendor/core/
+/public/vendor/core-mt/
+/public/vendor/pdfjs/
+/public/vendor/pdf-lib/

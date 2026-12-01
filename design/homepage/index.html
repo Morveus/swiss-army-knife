@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swiss Army Knife — six accueils</title>
+<meta name="description" content="Six directions de design pour la page d'accueil de swissarmy.morve.us, avec aperçu, intention et arbitrages.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%23e63329%22%2F%3E%3Cpath%20d%3D%22M10%203h4v7h7v4h-7v7h-4v-7H3v-4h7z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<meta name="color-scheme" content="light dark">
+<style>
+:root {
+  --bg: #f6f6f5;
+  --surface: #ffffff;
+  --surface-2: #eeeeec;
+  --line: #dcdcd8;
+  --line-soft: #e8e8e5;
+  --fg: #16161a;
+  --fg-2: #4c4c54;
+  --fg-3: #7a7a83;
+  --red: #c8102e;
+  --red-soft: #fbeaec;
+  --ok: #2c7a52;
+  --ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --shadow: 0 1px 2px rgba(22, 22, 26, .05), 0 14px 34px -26px rgba(22, 22, 26, .6);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101013;
+    --surface: #17171b;
+    --surface-2: #1f1f25;
+    --line: #2c2c33;
+    --line-soft: #24242a;
+    --fg: #ececef;
+    --fg-2: #a8a8b2;
+    --fg-3: #797983;
+    --red: #ff5b4d;
+    --red-soft: #2a1414;
+    --ok: #59bd8b;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 16px 40px -28px #000;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101013;
+  --surface: #17171b;
+  --surface-2: #1f1f25;
+  --line: #2c2c33;
+  --line-soft: #24242a;
+  --fg: #ececef;
+  --fg-2: #a8a8b2;
+  --fg-3: #797983;
+  --red: #ff5b4d;
+  --red-soft: #2a1414;
+  --ok: #59bd8b;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 16px 40px -28px #000;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--ui); font-size: 15px; line-height: 1.6;
+}
+a { color: var(--fg); }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+.page { max-width: 1080px; margin: 0 auto; padding: 0 24px 90px; }
+
+/* ---------------------------------- Head ---------------------------------- */
+header.top { padding: 54px 0 0; }
+.eyebrow {
+  display: flex; align-items: center; gap: 10px; margin: 0 0 22px;
+  font-size: 11.5px; text-transform: uppercase; letter-spacing: .14em;
+  color: var(--fg-3); font-weight: 650;
+}
+.cross {
+  width: 20px; height: 20px; flex: none; border-radius: 4px;
+  background: var(--red); color: #fff; display: grid; place-items: center;
+}
+.cross svg { width: 12px; height: 12px; }
+h1 {
+  margin: 0; font-size: clamp(30px, 4.6vw, 46px); line-height: 1.08;
+  letter-spacing: -.035em; font-weight: 700; text-wrap: balance; max-width: 18ch;
+}
+.lede { margin: 20px 0 0; max-width: 66ch; font-size: 16.5px; color: var(--fg-2); }
+.meta {
+  display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 26px 0 0;
+  padding: 16px 0 0; border-top: 1px solid var(--line);
+  font-size: 12.5px; color: var(--fg-3); font-family: var(--mono);
+}
+
+/* --------------------------------- The frame ------------------------------ */
+.frame {
+  margin: 40px 0 0; padding: 20px 22px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.frame h2 { margin: 0 0 10px; font-size: 15px; font-weight: 650; letter-spacing: -.015em; }
+.frame ul { margin: 0; padding-left: 20px; color: var(--fg-2); font-size: 14px; }
+.frame li + li { margin-top: 4px; }
+.frame b { color: var(--fg); font-weight: 620; }
+.frame code, .lede b {
+  font-family: var(--mono); font-size: 13px; color: var(--fg);
+  background: var(--surface-2); border: 1px solid var(--line-soft);
+  border-radius: 4px; padding: 1px 5px;
+}
+.lede b { font-weight: 500; }
+
+/* -------------------------------- Proposals ------------------------------- */
+.props { display: flex; flex-direction: column; gap: 28px; margin-top: 46px; }
+.prop {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  overflow: hidden; box-shadow: var(--shadow);
+}
+.prop-head {
+  display: flex; align-items: flex-start; gap: 16px; padding: 20px 22px 16px;
+}
+.num {
+  font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--red);
+  border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; flex: none;
+  background: var(--red-soft); line-height: 1;
+}
+.prop-head .title { flex: 1; min-width: 0; }
+.prop-head h3 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -.025em; }
+.prop-head .thesis { margin: 5px 0 0; color: var(--fg-2); font-size: 14.5px; max-width: 62ch; }
+.open {
+  flex: none; font-size: 13.5px; font-weight: 600; text-decoration: none;
+  padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--surface-2); display: inline-flex; align-items: center; gap: 7px;
+}
+.open:hover { border-color: var(--red); color: var(--red); }
+.open svg { width: 13px; height: 13px; }
+
+.preview {
+  position: relative; height: 380px; overflow: hidden;
+  border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft);
+  background: var(--surface-2);
+}
+/* The preview shows the mockup at its desktop scale: the frame is twice the
+   size of the box, then scaled down by half. */
+.preview iframe {
+  position: absolute; top: 0; left: 0; border: 0;
+  width: 200%; height: 200%;
+  transform: scale(.5); transform-origin: 0 0;
+}
+.preview .veil { position: absolute; inset: 0; cursor: pointer; }
+
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line-soft); }
+.facts > div { background: var(--surface); padding: 15px 20px 17px; }
+.facts dt {
+  font-size: 11px; text-transform: uppercase; letter-spacing: .11em;
+  color: var(--fg-3); font-weight: 650; margin-bottom: 5px;
+}
+.facts dd { margin: 0; font-size: 13.5px; color: var(--fg-2); line-height: 1.5; }
+.facts dl { margin: 0; }
+
+@media (max-width: 860px) {
+  .facts { grid-template-columns: 1fr; }
+  .preview { height: 300px; }
+  .preview iframe { width: 300%; height: 300%; transform: scale(.3333); }
+}
+@media (max-width: 560px) {
+  .page { padding: 0 16px 60px; }
+  .prop-head { flex-wrap: wrap; }
+  .open { order: 3; width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <p class="eyebrow">
+      <span class="cross" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="currentColor"/></svg></span>
+      Swiss Army Knife · refonte de l'accueil
+    </p>
+    <h1>Six accueils possibles, à départager.</h1>
+    <p class="lede">
+      Six directions complètes pour la page d'accueil de <b>swissarmy.morve.us</b>.
+      Ce ne sont pas six habillages du même écran : chacune répond différemment à
+      la question « que voit quelqu'un qui arrive ici, et qu'est-ce qu'on lui demande
+      de faire dans la seconde qui suit ». Toutes affichent le vrai catalogue,
+      27 outils et 9 familles.
+    </p>
+    <p class="meta">
+      <span>6 propositions</span>
+      <span>27 outils réels</span>
+      <span>0 ressource externe</span>
+      <span>clair + sombre</span>
+    </p>
+  </header>
+
+  <section class="frame">
+    <h2>Ce qui est commun aux six</h2>
+    <ul>
+      <li><b>Aucune ressource tierce.</b> Ni police distante, ni CDN, ni image externe — la maquette respecte la promesse du produit, sinon elle la trahit dès la démonstration.</li>
+      <li><b>Le vrai catalogue.</b> Les noms et descriptions viennent de <code>public/js/registry.js</code> ; un test vérifie que les deux listes ne divergent pas.</li>
+      <li><b>Clair et sombre</b> suivant le réglage du système, sauf les nº 4 et nº 6, qui assument un seul monde visuel.</li>
+      <li><b>Le rouge du logo reste le rouge du logo</b> : il ne suit jamais la teinte d'accent choisie dans les réglages.</li>
+    </ul>
+  </section>
+
+  <div class="props" id="props"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var PROPS = [
+    {
+      file: '1-etabli.html',
+      name: "L'Établi",
+      thesis: "La page d'accueil est la recherche. Un champ, le curseur dedans, et les 27 outils déjà posés en dessous — plus rien à lire avant d'agir.",
+      pour: "Celui qui vient chaque jour pour une tâche précise et connaît déjà la maison.",
+      prix: "La promesse « aucune donnée envoyée » descend au rang de pastille d'état : elle ne convainc plus personne qui arrive par hasard.",
+      effort: "Faible. Reprend la palette de commandes existante et la déroule dans la page.",
+    },
+    {
+      file: '2-grille-suisse.html',
+      name: 'Grille suisse',
+      thesis: "Une affiche typographique qui prend le nom du produit au mot : grille stricte, rouge et noir, « 27 outils. 0 requête. » en gros, et l'index des outils traité comme un catalogue imprimé.",
+      pour: "Le visiteur qui découvre le produit et qu'il faut convaincre en un écran.",
+      prix: "Il faut faire défiler avant d'atteindre un outil. Direction la plus exigeante à tenir dans le temps : une grille suisse mal respectée s'effondre vite.",
+      effort: "Moyen. Peu de composants, mais une échelle typographique à poser et à discipliner.",
+    },
+    {
+      file: '3-le-couteau.html',
+      name: 'Le Couteau',
+      thesis: "L'objet devient l'interface : neuf lames dépliées, une par famille. On clique une lame, le tiroir dessous montre ses outils.",
+      pour: "La démonstration, le partage, la première visite dont on se souvient.",
+      prix: "Une métaphore coûte cher : neuf lames tiennent, quinze familles ne tiendront pas. C'est un pari sur la stabilité du catalogue.",
+      effort: "Élevé. SVG dessiné à la main, éventail animé, comportement clavier à écrire entièrement.",
+    },
+    {
+      file: '4-console.html',
+      name: 'Console',
+      thesis: "Un terminal qui rend son verdict : journal de démarrage, audit réseau à zéro requête, puis une invite qui complète les noms d'outils à la tabulation.",
+      pour: "Le public qui utilise déjà ces outils en ligne de commande et à qui la preuve technique parle plus que l'argumentaire.",
+      prix: "Assume un seul monde visuel et un seul public. Hors de ce public, la page peut passer pour un gadget.",
+      effort: "Faible à moyen. Beaucoup d'effet pour peu de code, mais la bannière ASCII demande du soin en petite largeur.",
+    },
+    {
+      file: '5-tableau-de-bord.html',
+      name: 'Tableau de bord',
+      thesis: "Ce que l'application sait déjà, mis en avant : reprendre là où on s'était arrêté, l'état de la page en direct, ce que le stockage local contient, puis le catalogue par famille.",
+      pour: "L'usage régulier sur le même appareil — la seule proposition qui tire profit du fait que tout est gardé en local.",
+      prix: "La plus sage. Sur un premier écran vierge, la colonne « Reprendre » est vide et la page perd son argument principal.",
+      effort: "Moyen. Rien d'exotique, mais il faut instrumenter les outils pour qu'ils racontent leur état.",
+    },
+    {
+      file: '6-etabli-console.html',
+      name: "L'Établi console",
+      thesis: "Le croisement des nº 1 et nº 4, résolu en TUI : monospace partout comme fzf ou lazygit, mais la grille dense de L'Établi. Filtre au clavier, familles en onglets, barres d'état en haut et en bas.",
+      pour: "Le même public que la nº 4, mais qui veut voir le catalogue entier sans faire défiler — le verdict réseau tient sur une ligne au lieu de cinq.",
+      prix: "Reste un parti pris fort et un seul monde visuel. Le monospace en colonnes serrées demande de tenir les descriptions courtes, sous peine de rupture de rythme.",
+      effort: "Moyen. La grille et le filtre sont ceux de la nº 1 ; la navigation au clavier (↑↓, ↵, Tab, ⌥1-9) est à écrire pour de bon.",
+    },
+  ];
+
+  var root = document.getElementById('props');
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function fact(term, def) {
+    var box = document.createElement('div');
+    var dl = document.createElement('dl');
+    dl.appendChild(el('dt', null, term));
+    dl.appendChild(el('dd', null, def));
+    box.appendChild(dl);
+    return box;
+  }
+
+  PROPS.forEach(function (p, i) {
+    var art = el('article', 'prop');
+
+    var head = el('div', 'prop-head');
+    head.appendChild(el('span', 'num', String(i + 1).padStart(2, '0')));
+    var title = el('div', 'title');
+    title.appendChild(el('h3', null, p.name));
+    title.appendChild(el('p', 'thesis', p.thesis));
+    head.appendChild(title);
+    var open = el('a', 'open', 'Ouvrir en grand');
+    open.href = p.file;
+    open.target = '_blank';
+    open.rel = 'noopener';
+    head.appendChild(open);
+    art.appendChild(head);
+
+    var prev = el('div', 'preview');
+    var frame = document.createElement('iframe');
+    frame.src = p.file;
+    frame.loading = 'lazy';
+    frame.title = 'Aperçu de la proposition ' + p.name;
+    frame.setAttribute('scrolling', 'no');
+    prev.appendChild(frame);
+    var veil = el('a', 'veil');
+    veil.href = p.file;
+    veil.target = '_blank';
+    veil.rel = 'noopener';
+    veil.setAttribute('aria-label', 'Ouvrir la proposition ' + p.name + ' en grand');
+    prev.appendChild(veil);
+    art.appendChild(prev);
+
+    var facts = el('div', 'facts');
+    facts.appendChild(fact('Pour qui', p.pour));
+    facts.appendChild(fact('Ce que ça coûte', p.prix));
+    facts.appendChild(fact('Effort de mise en œuvre', p.effort));
+    art.appendChild(facts);
+
+    root.appendChild(art);
+  });
+})();
+</script>
+</body>
+</html>

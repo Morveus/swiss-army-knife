@@ -1,0 +1,216 @@
+/* ---------------------------------------------------------------------------
+   Themes — the entire look of the application fits in this file.
+   A theme = one [data-theme="…"] block per mode. To add a theme:
+     1. duplicate a block below and change the values,
+     2. declare its id and its label in js/theme.js (THEMES).
+   The rest of the application knows only the semantic variables.
+   --------------------------------------------------------------------------- */
+
+:root {
+  /* Accent: driven by the settings (hue 0-360). */
+  --accent-h: 258;
+  --accent-s: 88%;
+  --accent-l: 64%;
+  --accent: hsl(var(--accent-h) var(--accent-s) var(--accent-l));
+  --accent-soft: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / .14);
+  --accent-line: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / .38);
+  --accent-fg: hsl(var(--accent-h) 90% 97%);
+
+  /* Scales driven by the settings (density, radius, font). */
+  --radius-scale: 1;
+  --density: 1;
+  --r-sm: calc(6px * var(--radius-scale));
+  --r-md: calc(11px * var(--radius-scale));
+  --r-lg: calc(18px * var(--radius-scale));
+  --r-pill: 999px;
+  --sp-1: calc(4px * var(--density));
+  --sp-2: calc(8px * var(--density));
+  --sp-3: calc(12px * var(--density));
+  --sp-4: calc(16px * var(--density));
+  --sp-5: calc(24px * var(--density));
+  --sp-6: calc(32px * var(--density));
+
+  --font-ui: "Inter var", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* Logo: Swiss red, identical in every theme — a brand does not follow the
+     accent the user picked. */
+  --logo-red: #e63329;
+  --logo-red-deep: #c8102e;
+  --logo-fg: #ffffff;
+
+  --ok: hsl(152 62% 45%);
+  --warn: hsl(38 92% 55%);
+  --danger: hsl(2 78% 60%);
+
+  --ring: 0 0 0 3px var(--accent-soft), 0 0 0 1px var(--accent-line);
+  --tr: 140ms cubic-bezier(.4, 0, .2, 1);
+}
+
+/* ---------- slate (default) ---------- */
+[data-theme="slate"][data-mode="dark"] {
+  --bg: hsl(228 24% 7%);
+  --bg-grad: radial-gradient(1200px 620px at 12% -8%, hsl(var(--accent-h) 60% 20% / .30), transparent 62%);
+  --surface: hsl(228 20% 10.5%);
+  --surface-2: hsl(228 18% 14%);
+  --surface-3: hsl(228 16% 18%);
+  --border: hsl(228 16% 22%);
+  --border-soft: hsl(228 16% 18%);
+  --fg: hsl(228 32% 95%);
+  --fg-muted: hsl(228 14% 68%);
+  --fg-dim: hsl(228 12% 50%);
+  --shadow: 0 20px 50px -24px hsl(228 60% 2% / .9);
+  color-scheme: dark;
+}
+[data-theme="slate"][data-mode="light"] {
+  --bg: hsl(228 34% 97%);
+  --bg-grad: radial-gradient(1100px 600px at 10% -10%, hsl(var(--accent-h) 90% 88% / .55), transparent 60%);
+  --surface: hsl(0 0% 100%);
+  --surface-2: hsl(228 34% 97.5%);
+  --surface-3: hsl(228 28% 94%);
+  --border: hsl(228 20% 88%);
+  --border-soft: hsl(228 22% 92%);
+  --fg: hsl(228 40% 12%);
+  --fg-muted: hsl(228 12% 40%);
+  --fg-dim: hsl(228 10% 55%);
+  --shadow: 0 18px 44px -26px hsl(228 45% 30% / .35);
+  color-scheme: light;
+}
+
+/* ---------- carbon (high contrast, OLED) ---------- */
+[data-theme="carbon"][data-mode="dark"] {
+  --bg: hsl(0 0% 0%);
+  --bg-grad: radial-gradient(900px 500px at 50% -20%, hsl(var(--accent-h) 70% 22% / .22), transparent 60%);
+  --surface: hsl(0 0% 5%);
+  --surface-2: hsl(0 0% 9%);
+  --surface-3: hsl(0 0% 13%);
+  --border: hsl(0 0% 18%);
+  --border-soft: hsl(0 0% 13%);
+  --fg: hsl(0 0% 98%);
+  --fg-muted: hsl(0 0% 68%);
+  --fg-dim: hsl(0 0% 48%);
+  --shadow: 0 20px 50px -24px hsl(0 0% 0% / 1);
+  color-scheme: dark;
+}
+[data-theme="carbon"][data-mode="light"] {
+  --bg: hsl(0 0% 100%);
+  --bg-grad: none;
+  --surface: hsl(0 0% 100%);
+  --surface-2: hsl(0 0% 97%);
+  --surface-3: hsl(0 0% 93%);
+  --border: hsl(0 0% 84%);
+  --border-soft: hsl(0 0% 90%);
+  --fg: hsl(0 0% 6%);
+  --fg-muted: hsl(0 0% 36%);
+  --fg-dim: hsl(0 0% 52%);
+  --shadow: 0 16px 40px -28px hsl(0 0% 0% / .4);
+  color-scheme: light;
+}
+
+/* ---------- paper (warm, paper) ---------- */
+[data-theme="paper"][data-mode="dark"] {
+  --bg: hsl(28 12% 9%);
+  --bg-grad: radial-gradient(1000px 560px at 15% -10%, hsl(32 45% 24% / .35), transparent 62%);
+  --surface: hsl(28 11% 12%);
+  --surface-2: hsl(28 10% 16%);
+  --surface-3: hsl(28 10% 20%);
+  --border: hsl(28 10% 25%);
+  --border-soft: hsl(28 10% 20%);
+  --fg: hsl(36 30% 94%);
+  --fg-muted: hsl(32 12% 68%);
+  --fg-dim: hsl(32 10% 50%);
+  --shadow: 0 20px 50px -26px hsl(28 40% 3% / .85);
+  color-scheme: dark;
+}
+[data-theme="paper"][data-mode="light"] {
+  --bg: hsl(40 42% 96%);
+  --bg-grad: radial-gradient(1000px 560px at 12% -12%, hsl(38 80% 86% / .8), transparent 60%);
+  --surface: hsl(42 60% 99%);
+  --surface-2: hsl(40 40% 96%);
+  --surface-3: hsl(38 32% 92%);
+  --border: hsl(36 26% 84%);
+  --border-soft: hsl(38 30% 89%);
+  --fg: hsl(28 32% 14%);
+  --fg-muted: hsl(30 12% 40%);
+  --fg-dim: hsl(30 10% 55%);
+  --shadow: 0 18px 44px -28px hsl(30 40% 30% / .3);
+  color-scheme: light;
+}
+
+/* ---------- nord (cool, soft) ---------- */
+[data-theme="nord"][data-mode="dark"] {
+  --bg: hsl(220 16% 14%);
+  --bg-grad: radial-gradient(1100px 600px at 14% -10%, hsl(193 43% 30% / .38), transparent 62%);
+  --surface: hsl(220 16% 18%);
+  --surface-2: hsl(220 16% 22%);
+  --surface-3: hsl(220 15% 26%);
+  --border: hsl(220 14% 30%);
+  --border-soft: hsl(220 15% 25%);
+  --fg: hsl(218 27% 92%);
+  --fg-muted: hsl(219 14% 71%);
+  --fg-dim: hsl(220 12% 56%);
+  --shadow: 0 20px 50px -26px hsl(220 30% 5% / .8);
+  color-scheme: dark;
+}
+[data-theme="nord"][data-mode="light"] {
+  --bg: hsl(218 27% 94%);
+  --bg-grad: radial-gradient(1000px 560px at 12% -12%, hsl(193 50% 82% / .7), transparent 60%);
+  --surface: hsl(218 27% 99%);
+  --surface-2: hsl(218 27% 96%);
+  --surface-3: hsl(218 22% 92%);
+  --border: hsl(218 18% 85%);
+  --border-soft: hsl(218 22% 90%);
+  --fg: hsl(220 16% 18%);
+  --fg-muted: hsl(220 12% 40%);
+  --fg-dim: hsl(220 10% 54%);
+  --shadow: 0 18px 44px -28px hsl(220 30% 35% / .3);
+  color-scheme: light;
+}
+
+/* ---------- phosphor (amber terminal) ----------
+   The theme of homepage mockup no. 6: amber phosphor on terminal black. It is
+   the only theme that sets its own accent — an amber terminal turning pink on
+   an accent setting would no longer be itself. Redeclaring `--accent` (and not
+   `--accent-h`) is enough: the attribute selector wins over `:root`, and the
+   accent setting only ever writes the hue. */
+[data-theme="phosphor"][data-mode="dark"] {
+  --bg: hsl(205 33% 6%);
+  --bg-grad: radial-gradient(1100px 600px at 12% -10%, hsl(35 60% 22% / .22), transparent 62%);
+  --surface: hsl(205 30% 9%);
+  --surface-2: hsl(204 28% 12%);
+  --surface-3: hsl(204 26% 17%);
+  --border: hsl(204 24% 22%);
+  --border-soft: hsl(204 24% 16%);
+  --fg: hsl(205 24% 87%);
+  --fg-muted: hsl(205 14% 62%);
+  --fg-dim: hsl(205 12% 45%);
+  --accent: hsl(35 100% 66%);
+  --accent-soft: hsl(35 100% 66% / .16);
+  --accent-line: hsl(35 100% 66% / .42);
+  --accent-fg: hsl(35 65% 8%);
+  --shadow: 0 20px 50px -26px hsl(205 60% 2% / .9);
+  color-scheme: dark;
+}
+[data-theme="phosphor"][data-mode="light"] {
+  --bg: hsl(42 30% 96%);
+  --bg-grad: radial-gradient(1000px 560px at 12% -12%, hsl(35 75% 84% / .7), transparent 60%);
+  --surface: hsl(44 45% 99%);
+  --surface-2: hsl(42 32% 95.5%);
+  --surface-3: hsl(40 26% 91%);
+  --border: hsl(38 22% 83%);
+  --border-soft: hsl(38 26% 89%);
+  --fg: hsl(205 30% 13%);
+  --fg-muted: hsl(205 12% 38%);
+  --fg-dim: hsl(205 10% 52%);
+  --accent: hsl(28 88% 36%);
+  --accent-soft: hsl(28 88% 36% / .12);
+  --accent-line: hsl(28 88% 36% / .38);
+  --accent-fg: hsl(40 90% 97%);
+  --shadow: 0 18px 44px -28px hsl(30 40% 30% / .3);
+  color-scheme: light;
+}
+
+/* Reduced motion when the user asks for it. */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

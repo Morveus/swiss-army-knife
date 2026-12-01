@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Swiss Army Knife</title>
+<meta name="description" content="A Swiss army knife of tools that run entirely in your browser: encoding, crypto, text, colours, QR, cron, counters, timers, video splitting. No data sent.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d14">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/css/themes.css">
+<link rel="stylesheet" href="/css/app.css">
+<script src="/js/boot.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<noscript>
+  <!-- Without JavaScript there is no way to pick a language: both are served.
+       The styling lives in app.css: the CSP forbids `style` attributes. -->
+  <p class="noscript-note" lang="en">
+    Swiss Army Knife needs JavaScript: every computation happens in your browser,
+    there is no server to do it instead.
+  </p>
+  <p class="noscript-note noscript-note-last" lang="fr">
+    Swiss Army Knife a besoin de JavaScript : tous les calculs se font dans ton navigateur,
+    il n’y a aucun serveur pour les faire à sa place.
+  </p>
+</noscript>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>
