@@ -188,7 +188,7 @@ export const TOOLS = [
   { id: 'audio-trim', category: 'media', icon: 'scissors' },
   { id: 'audio-extract', category: 'media', icon: 'activity' },
   { id: 'spectrogram', category: 'media', icon: 'activity' },
-  { id: 'paintbrush', category: 'media', icon: 'pen' },
+  { id: 'paintbrush', category: 'media', icon: 'pen', full: true },
   { id: 'image-convert', category: 'media', icon: 'image' },
   { id: 'image-crop', category: 'media', icon: 'scissors' },
   { id: 'selective-blur', category: 'media', icon: 'eye' },

@@ -120,6 +120,7 @@ code, kbd, pre, .mono { font-family: var(--font-mono); font-variant-ligatures: n
 .topbar .spacer { flex: 1; }
 .view { padding: var(--sp-5); max-width: 1120px; margin: 0 auto; }
 .view.wide { max-width: 1500px; }
+.view.full { max-width: none; }
 
 /* -------------------------------- Elements -------------------------------- */
 .card {
@@ -563,6 +564,7 @@ table.tbl td.mono { font-family: var(--font-mono); font-size: 12.5px; }
     padding: var(--sp-2) var(--sp-3);
   }
   .view { padding: var(--sp-4) var(--sp-3); }
+  .view.full { padding: var(--sp-3); }
 }
 
 /* Message shown without JavaScript. The styling lives here and not in a

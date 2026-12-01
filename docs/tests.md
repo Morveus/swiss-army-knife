@@ -21,7 +21,8 @@ flèches), les boîtes de dialogue (attributs, retourner et faire pivoter, étir
 et incliner, enregistrer sous, modifier les couleurs), l’historique, les
 sélections, le texte, les courbes, les poignées de la toile, la grille, le
 vrai presse-papiers, le plein écran, « Afficher l’image », le rechargement
-(brouillon IndexedDB), la tenue dans le conteneur au bureau et au téléphone,
+(brouillon IndexedDB), la tenue dans le conteneur au bureau, en 4K (pleine largeur, mêmes marges sur
+les quatre côtés) et au téléphone,
 le pincement à deux doigts et un vrai écran tactile.
 Il produit ses images dans `/tmp/paintbrush-browser` ou `PAINTBRUSH_ARTIFACTS`.
 

@@ -786,11 +786,13 @@ export default {
       if (disposed) return;
       const scroller = app.closest('.main');
       const r = app.getBoundingClientRect();
+      // The margin under the window is the view's own padding, the same as on its sides.
+      const view = app.closest('.view'), gap = view ? parseFloat(getComputedStyle(view).paddingBottom) || 0 : 20;
       let available;
       if (scroller) {
         const sr = scroller.getBoundingClientRect();
-        available = scroller.clientHeight - (r.top - sr.top + scroller.scrollTop) - 20;
-      } else available = (window.visualViewport?.height || window.innerHeight) - (r.top + window.scrollY) - 20;
+        available = scroller.clientHeight - (r.top - sr.top + scroller.scrollTop) - gap;
+      } else available = (window.visualViewport?.height || window.innerHeight) - (r.top + window.scrollY) - gap;
       app.style.setProperty('--paint-height', `${Math.max(360, Math.floor(available))}px`);
       // Whatever still overflows (the view's bottom padding, a wrapped header) comes off.
       const extra = scroller ? scroller.scrollHeight - scroller.clientHeight : 0;

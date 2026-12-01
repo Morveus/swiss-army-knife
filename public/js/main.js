@@ -158,7 +158,7 @@ function openPalette() {
 /* --------------------------------- Views --------------------------------- */
 
 let currentRoot = null;
-function setView(node, { title, sub, actions = [], home = false }) {
+function setView(node, { title, sub, actions = [], home = false, full = false }) {
   if (currentRoot) currentRoot.dispatchEvent(new CustomEvent('sak:unmount'));
   titleEl.textContent = title;
   subEl.textContent = sub || '';
@@ -166,6 +166,9 @@ function setView(node, { title, sub, actions = [], home = false }) {
   // L'accueil est un listing plein cadre : il respire mieux sans la colonne
   // de lecture des vues d'outils.
   view.classList.toggle('wide', home);
+  // Un outil « plein cadre » (Paintbrush) prend toute la largeur : la vue garde
+  // seulement sa marge, la même sur les quatre côtés.
+  view.classList.toggle('full', full);
   clear(view).appendChild(node);
   currentRoot = node;
   main.scrollTop = 0;
@@ -200,7 +203,7 @@ async function route() {
   const fav = h('button.btn.sm.ghost.icon', { type: 'button', icon: 'star', title: t('app.favorite'),
     style: isFav(meta.id) ? { color: 'var(--accent)' } : {},
     onclick: () => { toggleFav(meta.id); route(); } });
-  setView(root, { title: toolName(meta), sub: toolDesc(meta), actions: [fav] });
+  setView(root, { title: toolName(meta), sub: toolDesc(meta), actions: [fav], full: !!meta.full });
   root.appendChild(h('div.empty', { text: t('app.loading') }));
 
   try {

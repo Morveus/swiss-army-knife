@@ -169,6 +169,20 @@ await page.keyboard.press('Escape'); assert.equal(await dialog.count(), 0);
 // Out of full screen, nothing spills out of the page.
 const fits = await page.evaluate(() => { const m = document.querySelector('.main'); return m.scrollHeight <= m.clientHeight && document.documentElement.scrollWidth <= innerWidth; });
 assert.ok(fits, 'la fenêtre tient dans son conteneur');
+// A large screen: the window takes the whole width, with the same margin on all four sides.
+const margins = async () => page.evaluate(() => {
+  const a = document.querySelector('.paint-app').getBoundingClientRect(), m = document.querySelector('.main'), v = document.querySelector('.view'), mr = m.getBoundingClientRect();
+  const top = a.top - v.getBoundingClientRect().top;
+  return { left: Math.round(a.left - mr.left), right: Math.round(mr.left + m.clientWidth - a.right), top: Math.round(top), bottom: Math.round(mr.top + m.clientHeight - a.bottom), width: a.width, height: a.height, fits: m.scrollHeight <= m.clientHeight && document.documentElement.scrollWidth <= innerWidth };
+});
+const desktopSize = page.viewportSize();
+await page.setViewportSize({ width: 3840, height: 2160 }); await page.waitForTimeout(300);
+const large = await margins();
+assert.ok(large.fits, 'en 4K, rien ne déborde');
+assert.ok(large.width > large.height * 1.5, `en 4K, la fenêtre prend la largeur (${large.width}×${large.height})`);
+assert.ok(Math.max(large.left, large.right, large.top, large.bottom) - Math.min(large.left, large.right, large.top, large.bottom) <= 1, `mêmes marges partout, au pixel d’arrondi près (${JSON.stringify(large)})`);
+await page.screenshot({ path: `${artifacts}/large.png` });
+await page.setViewportSize(desktopSize); await page.waitForTimeout(300);
 await page.locator('[data-menu="image"]').click(); await page.locator('.paint-menu [data-cmd="flipRotate"]').hover();
 await page.screenshot({ path: `${artifacts}/desktop.png` }); await page.keyboard.press('Escape');
 
