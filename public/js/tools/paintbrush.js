@@ -788,15 +788,17 @@ export default {
       const r = app.getBoundingClientRect();
       // The margin under the window is the view's own padding, the same as on its sides.
       const view = app.closest('.view'), gap = view ? parseFloat(getComputedStyle(view).paddingBottom) || 0 : 20;
-      let available;
-      if (scroller) {
+      const visibleBottom = window.visualViewport
+        ? window.visualViewport.offsetTop + window.visualViewport.height : window.innerHeight;
+      let available = visibleBottom - r.top;
+      if (!isFull() && scroller) {
         const sr = scroller.getBoundingClientRect();
-        available = scroller.clientHeight - (r.top - sr.top + scroller.scrollTop) - gap;
-      } else available = (window.visualViewport?.height || window.innerHeight) - (r.top + window.scrollY) - gap;
-      app.style.setProperty('--paint-height', `${Math.max(360, Math.floor(available))}px`);
-      // Whatever still overflows (the view's bottom padding, a wrapped header) comes off.
-      const extra = scroller ? scroller.scrollHeight - scroller.clientHeight : 0;
-      if (extra > 0 && !isFull()) app.style.setProperty('--paint-height', `${Math.max(360, Math.floor(available - extra))}px`);
+        // The shell reserves system safe areas, so it can end above the viewport.
+        const bottom = sr.top + scroller.clientHeight;
+        available = Math.min(bottom, visibleBottom) - (r.top + scroller.scrollTop) - gap;
+      } else if (!isFull()) available -= gap;
+      // The drawing scrolls internally, even when less than 360 px remain.
+      app.style.setProperty('--paint-height', `${Math.max(0, Math.floor(available))}px`);
     }
     on(window, 'resize', fitHeight);
     if (window.visualViewport) on(window.visualViewport, 'resize', fitHeight);

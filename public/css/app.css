@@ -42,6 +42,8 @@ code, kbd, pre, .mono { font-family: var(--font-mono); font-variant-ligatures: n
 
 /* --------------------------------- Shell --------------------------------- */
 #app { display: grid; grid-template-columns: 268px 1fr; height: 100dvh; }
+/* Installed app windows can extend behind system bars and the tablet taskbar. */
+#app:has(.paint-app) { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 .sidebar {
   display: flex; flex-direction: column; min-height: 0;
   border-right: 1px solid var(--border-soft);
@@ -1780,13 +1782,16 @@ body.disp-open { overflow: hidden; }
 .paint-app {
   --xp-face: #ece9d8; --xp-light: #ffffff; --xp-shadow: #aca899; --xp-dark: #716f64; --xp-text: #000000;
   --xp-select: #316ac5; --xp-frame: #0831d9; --xp-work: #808080; --xp-disabled: #aca899;
-  position: relative; display: flex; flex-direction: column; min-width: 0; height: var(--paint-height, 640px); overflow: hidden;
+  position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; height: var(--paint-height, 640px); overflow: hidden;
   font: 11px/1.3 Tahoma, "Segoe UI", Verdana, sans-serif; color: var(--xp-text); background: var(--xp-face);
   border: 3px solid var(--xp-frame); border-top-width: 0; border-radius: 8px 8px 0 0; box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .55);
   -webkit-user-select: none; user-select: none; color-scheme: light;
 }
-.paint-app:fullscreen { height: 100%; width: 100%; border-radius: 0; border-width: 0; }
-.paint-app.is-max { position: fixed; inset: 0; z-index: 2000; width: auto; height: auto; border-radius: 0; border-width: 0; }
+.paint-app:fullscreen, .paint-app.is-max {
+  height: var(--paint-height, 100dvh); width: 100%; border-radius: 0; border-width: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.paint-app.is-max { position: fixed; inset: 0; z-index: 2000; }
 .paint-app [hidden] { display: none !important; }
 .paint-app button { font: inherit; color: inherit; }
 .paint-titlebar {
@@ -1839,8 +1844,8 @@ body.disp-open { overflow: hidden; }
 .paint-opt canvas { display: block; max-width: 100%; image-rendering: pixelated; }
 .paint-opt[aria-pressed="true"] { background: var(--xp-select); color: #ffffff; }
 .paint-opt-sep { height: 1px; margin: 2px 0; background: var(--xp-shadow); }
-.paint-work { position: relative; flex: 1; min-width: 0; display: flex; }
-.paint-viewport { position: relative; flex: 1; min-width: 0; overflow: auto; padding: 3px 12px 12px 3px; background: var(--xp-work); border: 1px solid; border-color: var(--xp-dark) var(--xp-light) var(--xp-light) var(--xp-dark); overscroll-behavior: contain; }
+.paint-work { position: relative; flex: 1; min-width: 0; min-height: 0; display: flex; }
+.paint-viewport { position: relative; flex: 1; min-width: 0; min-height: 0; overflow: auto; padding: 3px 12px 12px 3px; background: var(--xp-work); border: 1px solid; border-color: var(--xp-dark) var(--xp-light) var(--xp-light) var(--xp-dark); overscroll-behavior: contain; }
 .paint-stage { position: relative; }
 .paint-canvas { display: block; max-width: none; max-height: none; touch-action: none; image-rendering: pixelated; cursor: crosshair; }
 .paint-canvas:focus-visible, .paint-viewbitmap:focus-visible, .paint-menu:focus-visible, .paint-menuitem:focus-visible { box-shadow: none; border-radius: 0; outline: none; }

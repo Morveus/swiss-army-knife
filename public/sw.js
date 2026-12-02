@@ -2,7 +2,7 @@
    The version is aligned with the image's, which purges the cache on every
    deployment instead of serving a stale bundle. */
 
-const VERSION = 'sak-v1.122.0';
+const VERSION = 'sak-v1.122.1';
 const CORE = [
   '/', '/index.html', '/manifest.webmanifest',
   '/css/themes.css', '/css/app.css',
