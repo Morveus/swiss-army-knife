@@ -17,9 +17,11 @@ import { t, num } from '../i18n.js';
 import {
   MAX_FILE, MAX_DIMENSION, MAX_PIXELS, OUTPUT_FORMATS, MIME, isLossy,
   detectFormat, readMetadata, metadataSegments, stripMetadata,
-  orientationTransform, orientedSize, computeResize, resampleSteps,
-  checkSize, clampQuality, outputName, withOrientation,
+  orientedSize, computeResize, checkSize, clampQuality, outputName,
 } from '../lib/image-meta.js';
+import {
+  intrinsicSize, browserBakesOrientation, decodeImage, drawPipeline, canvasToBlob, breathe,
+} from '../image-canvas.js';
 
 const MAX_FILES = 40;
 const RESIZE_MODES = ['none', 'width', 'height', 'percent'];
@@ -211,9 +213,6 @@ export default {
       render();
     }
 
-    /** Lets the browser paint between two files: a batch must not freeze the tab. */
-    const breathe = () => new Promise((resolve) => requestAnimationFrame(() => resolve()));
-
     async function addFiles(fileList) {
       const files = [...(fileList || [])].filter((f) => f && f.size >= 0);
       if (!files.length) return;
@@ -258,101 +257,6 @@ export default {
       }
     }
 
-    /* An <img> reports the intrinsic size without us having to decode into a
-       canvas first — which is what lets a bomb be refused before it costs
-       anything. The size it reports is the one the browser will hand to the
-       canvas, orientation already applied or not: that is exactly the size the
-       resize arithmetic has to work from. */
-    const intrinsicSize = (url) => new Promise((resolve, reject) => {
-      const img = new Image();
-      img.decoding = 'async';
-      img.onload = () => resolve({ width: img.naturalWidth, height: img.naturalHeight });
-      img.onerror = () => reject(new Error('decode'));
-      img.src = url;
-    });
-
-    /* Current browsers apply the EXIF orientation themselves, and ignore
-       `imageOrientation: 'none'` — so applying our own transform on top would
-       rotate the picture twice. There is no flag that answers the question, so
-       we ask it: a 2×1 JPEG tagged "rotate 90°" comes back 1×2 when the
-       browser rotates, 2×1 when it does not. Asked once, then remembered. */
-    let bakesOrientation = null;
-    async function browserBakesOrientation() {
-      if (bakesOrientation !== null) return bakesOrientation;
-      bakesOrientation = false;
-      try {
-        const probe = document.createElement('canvas');
-        probe.width = 2;
-        probe.height = 1;
-        probe.getContext('2d').fillRect(0, 0, 2, 1);
-        const flat = await new Promise((resolve) => probe.toBlob(resolve, 'image/jpeg', 0.5));
-        if (!flat) return bakesOrientation;
-        const tagged = withOrientation(new Uint8Array(await flat.arrayBuffer()), 6);
-        const size = await measure(new Blob([tagged], { type: 'image/jpeg' }));
-        bakesOrientation = size.height > size.width;
-      } catch { /* the conservative answer is already in place */ }
-      return bakesOrientation;
-    }
-
-    const measure = async (blob) => {
-      if (typeof createImageBitmap === 'function') {
-        const bitmap = await createImageBitmap(blob);
-        const size = { width: bitmap.width, height: bitmap.height };
-        if (bitmap.close) bitmap.close();
-        return size;
-      }
-      const url = URL.createObjectURL(blob);
-      try { return await intrinsicSize(url); } finally { URL.revokeObjectURL(url); }
-    };
-
-    async function decode(item) {
-      if (typeof createImageBitmap === 'function') {
-        try { return await createImageBitmap(item.file); } catch { /* fall through */ }
-      }
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => resolve(img);
-        img.onerror = () => reject(new Error('decode'));
-        img.src = item.url;
-      });
-    }
-
-    function drawPipeline(source, orientation, target) {
-      const srcW = source.naturalWidth || source.width;
-      const srcH = source.naturalHeight || source.height;
-      const base = orientedSize(orientation, srcW, srcH);
-
-      let canvas = document.createElement('canvas');
-      canvas.width = base.width;
-      canvas.height = base.height;
-      let g = canvas.getContext('2d');
-      if (!g) throw new Error('no-2d');
-      const m = orientationTransform(orientation, srcW, srcH);
-      g.setTransform(m.a, m.b, m.c, m.d, m.e, m.f);
-      g.drawImage(source, 0, 0);
-      g.setTransform(1, 0, 0, 1, 0, 0);
-
-      // Down to the target by halves: a single big downscale aliases badly.
-      for (const step of resampleSteps(base.width, base.height, target.width, target.height)) {
-        if (step.width === canvas.width && step.height === canvas.height) continue;
-        const next = document.createElement('canvas');
-        next.width = step.width;
-        next.height = step.height;
-        const ng = next.getContext('2d');
-        if (!ng) throw new Error('no-2d');
-        ng.imageSmoothingEnabled = true;
-        ng.imageSmoothingQuality = 'high';
-        ng.drawImage(canvas, 0, 0, step.width, step.height);
-        canvas = next;
-        g = ng;
-      }
-      return canvas;
-    }
-
-    const toBlob = (canvas, mime, quality) => new Promise((resolve, reject) => {
-      canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('encode'))), mime, quality);
-    });
-
     async function convert(item) {
       if (item.error) return;
       item.pending = true;
@@ -370,13 +274,13 @@ export default {
         });
         if (target.invalid) { item.error = t('ic.badResize'); return; }
 
-        const source = await decode(item);
+        const source = await decodeImage(item.file, item.url);
         const canvas = drawPipeline(source, orientation, target);
         if (source.close) source.close();
 
         const format = s.format;
         const mime = MIME.get(format);
-        let blob = await toBlob(canvas, mime, isLossy(format) ? clampQuality(s.quality) : undefined);
+        let blob = await canvasToBlob(canvas, mime, isLossy(format) ? clampQuality(s.quality) : undefined);
         // A browser that cannot write the asked-for format silently hands back
         // a PNG. Believing the label would mislabel the download.
         const written = detectFormat(new Uint8Array(await blob.slice(0, 32).arrayBuffer()));

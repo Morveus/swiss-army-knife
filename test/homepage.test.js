@@ -26,13 +26,13 @@ const themeIds = () => [...read('js/theme.js')
 
 /* ------------------------------- Le listing ------------------------------- */
 
-test('sans filtre, le listing rend les 173 outils et les 13 familles', () => {
+test('sans filtre, le listing rend les 174 outils et les 13 familles', () => {
   const sections = homeSections();
   assert.equal(sections.length, CATEGORIES.length);
   assert.equal(CATEGORIES.length, 13);
   assert.deepEqual(sections.map((s) => s.id), [...CATEGORIES]);
   assert.equal(flatten(sections).length, TOOLS.length);
-  assert.equal(TOOLS.length, 173);
+  assert.equal(TOOLS.length, 174);
   assert.equal(nonEmpty(sections).length, sections.length, 'aucune famille n’est vide');
 });
 

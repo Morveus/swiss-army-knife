@@ -4,7 +4,7 @@
 
 # Swiss Army Knife
 
-**173 outils de développeur qui tournent entièrement dans ton navigateur.**
+**174 outils de développeur qui tournent entièrement dans ton navigateur.**
 Rien ne part sur le réseau. Jamais.
 
 [**swissarmy.morve.us**](https://swissarmy.morve.us) — l'application en ligne, ou en local, ou hors ligne.
@@ -64,7 +64,7 @@ réglages, eux, sont gardés.
 
 ## Les outils
 
-173 outils, 13 familles. Le détail de ceux dont la mise en œuvre mérite une
+174 outils, 13 familles. Le détail de ceux dont la mise en œuvre mérite une
 explication — ce qu'ils refusent de faire, et pourquoi — est dans
 **[docs/outils.md](docs/outils.md)**.
 
@@ -81,7 +81,7 @@ explication — ce qu'ils refusent de faire, et pourquoi — est dans
 | Jeux de société | 13 | tirage au sort (liste, dés en notation complète, pile ou face, mélange, équipes, graine reproductible), tirage tactile au doigt, feuille de score, horloge de tour, rôles secrets, mots d'ambiance, buzzer, paquet de cartes, comptes de tarot et de belote, équipes équilibrées sous contraintes, bingo et loto, vote secret, sélecteur de jeu |
 | Maths utiles | 21 | triangle, aires et volumes, règle de trois, pente, statistiques, fractions, intérêts et prêt, loi d'Ohm, calculateur de câble, probabilité de collision, Blondel, entiers, équations, Bayes, combinatoire, incertitude, A/B, cercle, décibels, prix au kilo |
 | Entrées et sorties | 15 | caméra, test de microphone, test de haut-parleurs et de casque, sonneries RTTTL, sonomètre, moniteur MIDI, test tactile et stylet, test de souris et de pointeur, testeur de clavier, inspecteur de presse-papiers, capteurs et orientation, taux de rafraîchissement et de sondage, test de dalle d’écran, mesure de latence d’entrée, testeur de manette |
-| Média | 20 | découpe vidéo et audio, spectrogramme audio avec sonie et coupures d’encodeur, vidéo → GIF, conversion et redimensionnement d'images, métadonnées EXIF, recadrage interactif à la loupe, flou sélectif au surligneur, détecteur SynthID heuristique (Fourier, carte du motif, C2PA), filigrane, collage photo, collage audio et vidéo, créateur de mèmes, signature manuscrite d'un PDF, découpe, fusion et réorganisation des pages d'un PDF, Paintbrush, réplique de Paint de Windows XP et de ses 16 outils |
+| Média | 21 | découpe vidéo et audio, spectrogramme audio avec sonie et coupures d’encodeur, vidéo → GIF, conversion et redimensionnement d'images, métadonnées EXIF, photo pour mail sans métadonnée et sous 1 Mo, recadrage interactif à la loupe, flou sélectif au surligneur, détecteur SynthID heuristique (Fourier, carte du motif, C2PA), filigrane, collage photo, collage audio et vidéo, créateur de mèmes, signature manuscrite d'un PDF, découpe, fusion et réorganisation des pages d'un PDF, Paintbrush, réplique de Paint de Windows XP et de ses 16 outils |
 | Multimédia et hi-fi | 2 | calculatrice de vidéoprojection, ratio d'aspect et dimensions |
 
 ## Faire tourner en local
