@@ -190,6 +190,7 @@ export const TOOLS = [
   { id: 'spectrogram', category: 'media', icon: 'activity' },
   { id: 'paintbrush', category: 'media', icon: 'pen', full: true },
   { id: 'image-convert', category: 'media', icon: 'image' },
+  { id: 'photo-mail', category: 'media', icon: 'mail' },
   { id: 'image-crop', category: 'media', icon: 'scissors' },
   { id: 'selective-blur', category: 'media', icon: 'eye' },
   { id: 'synthid', category: 'media', icon: 'shield-check' },

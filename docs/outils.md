@@ -207,6 +207,53 @@ Fichier › Nouveau remplace le brouillon (et s’annule comme le reste) ;
 encore en cours de saisie et un polygone ou une courbe pas encore validés ne
 sont pas gardés.
 
+## Photo pour mail
+
+Une photo, un geste : elle ressort en JPEG, dans le bon sens, sans aucune
+métadonnée, et sous la limite choisie (1 Mo par défaut). C'est l'outil pour
+joindre une photo de téléphone à un mail sans y joindre aussi l'endroit où
+elle a été prise.
+
+**L'orientation d'abord, l'étiquette ensuite.** Un téléphone enregistre
+souvent ses photos couchées avec une étiquette EXIF « tourner de 90° ».
+Retirer l'étiquette sans redresser les pixels ferait basculer la photo :
+l'orientation est donc appliquée au canvas avant le réencodage. Comme
+`image-convert`, l'outil demande au navigateur s'il l'applique déjà lui-même
+(un JPEG de 2 × 1 étiqueté revient en 1 × 2 ou non), pour ne jamais tourner
+deux fois. Ce code canvas est partagé dans `public/js/image-canvas.js`.
+
+**La taille d'abord, la qualité en dernier recours.** La qualité visée est de
+90 %. `fitUnderTarget()` essaie la photo entière ; si elle est trop lourde,
+elle estime le côté qui tient (le poids d'un JPEG croît à peu près avec le
+nombre de pixels, donc le côté avec la racine du rapport), puis resserre
+l'encadrement jusqu'à 1 % près, en une poignée d'encodages et jamais deux
+fois la même taille. Ce n'est qu'une fois arrivée à 1280 px de côté long que
+la qualité baisse, par pas de 5 points, jusqu'à 70 % au plus bas ; si une
+qualité plus basse tient, la taille est cherchée à nouveau au-dessus du
+plancher. Une limite intenable rend la photo la plus légère obtenue, signalée.
+La limite se compte comme un client mail : 1 Mo = 1 000 000 octets.
+
+**La preuve est lue sur les octets produits.** Le canvas ne recopie aucune
+métadonnée ; `finalizeJpeg()` repasse quand même `stripMetadata()` sur le
+JPEG produit, puis relit le résultat : « Aucune métadonnée » ne s'affiche que
+si plus aucun bloc EXIF, XMP, IPTC, ICC ni commentaire n'y figure, et « GPS
+retiré » seulement si la photo d'origine en portait un. Le poids affiché est
+celui de ces octets-là, qui sont ceux téléchargés ou partagés. Une image
+transparente est posée sur du blanc (le JPEG n'a pas de transparence).
+
+**Un nom neutre.** Le fichier produit ne reprend jamais le nom d'origine, qui
+contient souvent la date et l'heure de la prise : `photo.jpg` par défaut,
+numéroté pour un lot, le préfixe étant réglable.
+
+**Partager.** Quand le navigateur sait partager un fichier (Web Share API,
+`navigator.canShare({ files })`), un bouton Partager ouvre la feuille de
+partage du système : l'application de mail reçoit directement la photo.
+Ailleurs, seul Télécharger est proposé. Le HEIC n'est accepté que si le
+navigateur sait le décoder ; sinon l'outil le dit, sans rien envoyer nulle part.
+
+La logique est dans `public/js/lib/photo-mail.js`, testée sous Node :
+`test/photo-mail.test.js`.
+
 ## Recadrage d'image
 
 Déposer une image, tracer un rectangle, l'ajuster, télécharger la découpe. Un
