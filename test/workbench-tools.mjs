@@ -11,6 +11,7 @@ export const WORKBENCH_TOOLS = [
   'video-gif',
   'image-convert',
   'photo-mail',
+  'conversation',
   'image-crop',
   'media-join',
   'audio-extract',
