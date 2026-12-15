@@ -5,7 +5,7 @@
 # Base images are pinned by digest: a floating tag would let a compromised
 # registry substitute another image under the same name. To move them forward,
 # `docker buildx imagetools inspect <image>:<tag>` yields the digest.
-FROM oven/bun:1.1-alpine@sha256:ae1ee3f0e326ad8ae886bd500929e7f4fcb4986a1455d6d6ab2f3c2498036aad AS vendor
+FROM oven/bun:1.4.5-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b AS vendor
 WORKDIR /build
 # --ignore-scripts: a compromised package must not run install-time code inside
 # the builder. Versions are exact, never ranges.
@@ -13,7 +13,7 @@ RUN bun add --ignore-scripts \
       @ffmpeg/ffmpeg@0.12.10 @ffmpeg/util@0.12.1 @ffmpeg/core@0.12.6 @ffmpeg/core-mt@0.12.6 \
       pdfjs-dist@6.3.289 pdf-lib@1.17.1
 
-FROM nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+FROM nginx:1.30.8-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
 
 # --- The image runs unprivileged, and asks for no privilege ---
 # The official nginx image starts its master as root so it can bind port 80,
