@@ -10,6 +10,7 @@ export const WORKBENCH_TOOLS = [
   'audio-trim',
   'video-gif',
   'image-convert',
+  'signature',
   'photo-mail',
   'conversation',
   'image-crop',

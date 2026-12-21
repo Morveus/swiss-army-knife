@@ -2,7 +2,7 @@
    The version is aligned with the image's, which purges the cache on every
    deployment instead of serving a stale bundle. */
 
-const VERSION = 'sak-v1.124.0';
+const VERSION = 'sak-v1.125.0';
 const CORE = [
   '/', '/index.html', '/manifest.webmanifest',
   '/css/themes.css', '/css/app.css',
@@ -12,6 +12,8 @@ const CORE = [
   '/js/home-view.js', '/js/lib/home.js',
   '/js/i18n.js', '/js/i18n/en.js', '/js/i18n/fr.js',
   '/icons/icon.svg',
+  '/js/workbench.js', '/js/image-canvas.js', '/js/lib/image-meta.js',
+  '/js/tools/signature.js', '/js/lib/ballpoint.js',
 ];
 
 /* `cache: 'reload'` goes past the HTTP cache of the browser: nginx lets it keep

@@ -200,6 +200,7 @@ export const TOOLS = [
   { id: 'watermark', category: 'media', icon: 'wand' },
   { id: 'photo-collage', category: 'media', icon: 'image' },
   { id: 'media-join', category: 'media', icon: 'forward' },
+  { id: 'signature', category: 'media', icon: 'pen' },
   { id: 'sign-pdf', category: 'media', icon: 'pen' },
   { id: 'pdf-split', category: 'media', icon: 'scissors' },
   { id: 'pdf-merge', category: 'media', icon: 'forward' },

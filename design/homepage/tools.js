@@ -175,6 +175,7 @@ window.SAK_TOOLS = [
   { id: "watermark", name: "Filigrane et logo", category: "Média", icon: "wand", desc: "Apposer un logo conservé dans le navigateur sur une ou plusieurs photos : ancrage, mosaïque, recoloration, export sans métadonnées." },
   { id: "photo-collage", name: "Collage photo", category: "Média", icon: "image", desc: "Assembler plusieurs photos en une image, sur une grille sur mesure, avec bordures, recadrage et export pleine résolution." },
   { id: "media-join", name: "Collage audio et vidéo", category: "Média", icon: "forward", desc: "Coller plusieurs fichiers son, ou plusieurs vidéos, bout à bout dans une timeline, avec transitions en fondu." },
+  { id: "signature", name: "Signature manuscrite", category: "Média", icon: "pen", desc: "Signe au doigt, au stylet ou à la souris. Exporte ta signature au stylo bille en PNG transparent." },
   { id: "sign-pdf", name: "Signer un PDF", category: "Média", icon: "pen", desc: "Apposer des signatures manuscrites sur un PDF, au doigt, au stylet ou à la souris, et récupérer un fichier dont les tracés restent vectoriels." },
   { id: "pdf-split", name: "Découper un PDF", category: "Média", icon: "scissors", desc: "Couper un PDF en plusieurs fichiers : une page par fichier, des paquets de N pages, des plages choisies, ou extraire quelques pages." },
   { id: "pdf-merge", name: "Fusionner des PDF", category: "Média", icon: "forward", desc: "Mettre plusieurs PDF bout à bout dans l’ordre voulu, en entier ou seulement certaines de leurs pages." },
