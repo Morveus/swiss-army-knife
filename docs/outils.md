@@ -2034,6 +2034,27 @@ taille et de nombre, champs pris dans une liste fermée, aucune clé
 inattendue), et chaque cellule est posée en `textContent`.
 
 
+## Signature manuscrite
+
+Dans `#/signature`, choisis une encre et une pointe puis signe sur la feuille.
+Le stylet indique la pression et l’inclinaison quand le matériel les fournit.
+À la souris ou avec un écran sans mesure de pression, ralentis pour appuyer
+davantage. Au clavier, les flèches déplacent la pointe, Maj accélère le
+déplacement et la barre d’espace pose ou lève le stylo.
+
+Le dessin est lissé entre les positions successives. La bille dépose de
+l’encre à intervalles réguliers le long de la courbe. Le grain dépend de la
+position sur le papier et les irrégularités de débit dépendent du trajet de
+la bille. Chaque trait conserve sa graine pour que l’annulation du trait
+suivant (Ctrl+Z ou Cmd+Z) laisse les précédents intacts.
+
+**Télécharger** et **Copier** utilisent le même PNG transparent en haute
+résolution, recadré autour de l’encre. Le guide et la feuille restent à
+l’écran. La copie dépend de la prise en charge des images par le
+presse-papiers du navigateur. Les traits restent en mémoire dans l’onglet
+jusqu’à leur effacement ou au rechargement. L’image obtenue ne contient
+aucun certificat et ne prouve pas l’identité du signataire.
+
 ## Signer un PDF
 
 Apposer une signature manuscrite sur un contrat est le geste pour lequel on

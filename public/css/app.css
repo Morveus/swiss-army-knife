@@ -2917,3 +2917,35 @@ select.paint-input { width: auto; flex: 1; }
 .wb.is-compact.cs-expanded .wb-rail { display: none; }
 [data-wb="conversation"].is-compact .cs-grip { flex-basis: 44px; }
 [data-wb="conversation"].is-compact .cs-controls .btn { min-height: 40px; }
+
+/* Signature. The guide and paper are behind the transparent ink layer. */
+.signature-stage { flex: 1; min-height: 0; display: grid; place-items: center; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.signature-pad { position: relative; background: white; color: hsl(219 15% 43%); overflow: hidden; }
+.signature-pad.tinted { background: hsl(219 8% 52%); color: white; }
+.signature-pad::before { content: ''; position: absolute; inset: 73% 7% auto; border-top: 1px solid hsl(217 25% 80%); }
+.signature-prompt { position: absolute; inset: auto 7% 29%; text-align: center; font-size: 15px; pointer-events: none; }
+.signature-pad canvas {
+  display: block; position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.signature-pad canvas:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.signature-cursor { position: absolute; width: 12px; height: 12px; border: 2px solid var(--accent); background: transparent; border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); }
+.signature-inks, .signature-edit { display: flex; gap: var(--sp-2); }
+.signature-custom { position: relative; display: grid; place-items: center; width: 46px; height: 44px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface-2); }
+.signature-custom::before { content: ''; width: 24px; height: 24px; border-radius: 50%; background: conic-gradient(red, gold, limegreen, turquoise, royalblue, violet, red); }
+.signature-custom input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.signature-custom:focus-within { outline: 2px solid var(--accent); }
+.signature-custom.selected input { opacity: 1; background: transparent; border: 0; }
+.signature-custom.selected::before { visibility: hidden; }
+.signature-inks .selected, .signature-inks [aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.signature-dot { width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 0 0 1px hsl(0 0% 50% / .45); }
+.signature .btn, .signature .seg button { flex: 1 1 auto; min-height: 44px; justify-content: center; }
+.signature .wb-actions .wb-note { flex-basis: 100%; text-align: center; }
+.signature.is-compact .wb-panel { gap: var(--sp-2); padding: var(--sp-2); }
+.signature.is-compact .wb-group + .wb-group { border: 0; padding: 0; }
+.signature.is-compact .wb-group-title, .signature.is-compact .wb-panel p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 460px) {
+  .main:has(.signature-pad) .topbar { gap: var(--sp-2); padding-inline: var(--sp-2); }
+  .main:has(.signature-pad) .offline-badge { padding: 5px 8px; }
+  .main:has(.signature-pad) .badge-main { white-space: normal; text-wrap: balance; font-size: 11px; }
+}
