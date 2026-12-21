@@ -13,7 +13,7 @@ RUN bun add --ignore-scripts \
       @ffmpeg/ffmpeg@0.12.10 @ffmpeg/util@0.12.1 @ffmpeg/core@0.12.6 @ffmpeg/core-mt@0.12.6 \
       pdfjs-dist@6.3.289 pdf-lib@1.17.1
 
-FROM nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+FROM nginx:1.30.9-alpine@sha256:e34b30a4e3653605a212b827a52133b54fb40b187547e5899ecd5f0cbe5f9e90
 
 # --- The image runs unprivileged, and asks for no privilege ---
 # The official nginx image starts its master as root so it can bind port 80,
