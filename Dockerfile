@@ -22,6 +22,10 @@ FROM nginx:1.30.9-alpine@sha256:e34b30a4e3653605a212b827a52133b54fb40b187547e589
 # deployment can therefore drop *every* capability instead of adding four back.
 # See SECURITY.md for the contract on the orchestrator side.
 RUN set -eux; \
+    # Alpine fixes released since the pinned base image was published. First, so
+    # that the setuid cleanup below also covers the upgraded files. Rebuild with
+    # `--no-cache` to pick up newer fixes.
+    apk upgrade --no-cache; \
     # `user` only makes sense with a root master; left in place it merely emits
     # a warning on every start. The pid file moves under /tmp, the only
     # writable location once the root filesystem is mounted read-only.
